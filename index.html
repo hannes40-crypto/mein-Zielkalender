@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mein Zielkalender</title>
+<meta name="claude:search" content="Ein Zielkalender mit Startbildschirm, Kategorien, Wochenzielen wie 3-mal pro Woche, einem täglichen Glücksrad, einem Spruch des Tages, einem Sternen-Shop für Avatare, Levels, Tages-Challenges, Abzeichen, Statistik-Diagrammen, Wochenrückblick, Freunde-Liga, Team-Zielen, Vorlagen, Notizen, einer schwebenden Navigationsleiste mit fünf Bereichen, Freundescodes zum Teilen per WhatsApp und farbiger Tagesmarkierung: Grün komplett geklappt, Orange so okay, Rot gar nicht. Es gibt Prozentwerte, einen anpassbaren Avatar mit Kleidung und Accessoires, eine Freunde-Rangliste zum Vergleichen, Duell-Vorschläge für Leute mit ähnlichen Interessen, Serien mit Flamme, eine Top 3 der erfolgreichsten Ziele und gelegentlich eingeblendete Platzhalter-Werbung, die sich per Freundeseinladung oder Einmalkauf abschalten lässt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zielkalender">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f6f2;--bg2:#e3ebff;--ga:#ffc7e0;--gb:#bcd8ff;--gc:#c4f0d3;--gd:#ffe6a0;--card:#fff;--text:#222;--muted:#777;--line:#e3e0d8;--g:#34a853;--o:#f59e0b;--r:#e53935;--empty:#eeece6;--accent:#3b5bdb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--bg2:#1f2447;--ga:#4a2150;--gb:#223a6d;--gc:#1b4a39;--gd:#4a3b14;--card:#222426;--text:#eee;--muted:#999;--line:#363840;--empty:#2f3135;--accent:#7c93ff}}
+:root[data-theme="dark"]{--bg:#17181a;--bg2:#1f2447;--ga:#4a2150;--gb:#223a6d;--gc:#1b4a39;--gd:#4a3b14;--card:#222426;--text:#eee;--muted:#999;--line:#363840;--empty:#2f3135;--accent:#7c93ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,var(--ga) 0,transparent 42%),radial-gradient(circle at 95% 12%,var(--gb) 0,transparent 45%),radial-gradient(circle at 40% 100%,var(--gc) 0,transparent 50%),radial-gradient(circle at 92% 72%,var(--gd) 0,transparent 40%),var(--bg);background-attachment:fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 20px 100px;max-width:900px;margin-inline:auto}
+button,input{font:inherit;color:var(--text)}
+button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}
+button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+input{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700}
+.avbtn{padding:2px 8px;border-radius:30px;display:flex;align-items:center;gap:6px;font-size:.85rem}
+.hero{text-align:center;padding:18px 8px 14px}
+.hero .em{font-size:2.4rem}
+.hero h1{font-size:1.8rem;margin:6px 0;background:linear-gradient(90deg,#3b5bdb,#ae3ec9,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 2px 10px rgba(59,91,219,.1)}
+.box b.big{font-size:1.8rem}
+.bar{height:10px;background:var(--empty);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#34a853,#7ed957)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.cat .n{font-weight:600;font-size:1.05rem;word-break:break-word}
+.cat .p{font-size:1.6rem;font-weight:700}
+.s{color:var(--muted);font-size:.8rem}
+.plus{align-items:center;justify-content:center;font-size:2.4rem;color:var(--accent);border-style:dashed}
+.plus small{font-size:.85rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{font-size:.75rem;color:var(--muted);text-align:center}
+.d{aspect-ratio:1;border-radius:10px;background:var(--empty);border:0;padding:0;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.d.g{background:var(--g);color:#fff}.d.o{background:var(--o);color:#fff}.d.r{background:var(--r);color:#fff}
+.d.today{outline:2px solid var(--accent);outline-offset:2px}
+.d.off{opacity:.3}
+.blank{visibility:hidden}
+.pct{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.pct div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;flex:1 1 140px}
+.pct b{font-size:1.5rem;display:block}
+.hint{color:var(--muted);font-size:.85rem;margin-top:14px}
+.fl.gray{filter:grayscale(1);opacity:.55}
+.d{position:relative}.d.hasn::after{content:'';position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.bars{display:flex;gap:6px;align-items:flex-end;height:112px}.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:.65rem;color:var(--muted)}.bv{width:100%;border-radius:6px 6px 2px 2px}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px;margin-top:8px}.bgi{text-align:center;padding:8px 4px;border-radius:12px;background:var(--empty);opacity:.55}.bgi.on{opacity:1;background:linear-gradient(135deg,#fff3bf,#ffd8a8);color:#333}.bgi.on .s{color:#6b5b3a}.bge{font-size:1.5rem}.bgn{font-weight:600;font-size:.8rem}.bgi .s{font-size:.65rem}
+.avb{animation:bob 2.6s ease-in-out infinite}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tl{border:0;border-radius:24px;padding:14px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:122px;box-shadow:0 6px 16px rgba(0,0,0,.16);transition:transform .15s}.tl:active{transform:scale(.97)}
+.te{font-size:1.7rem;line-height:1.1}.tt{font-size:.78rem;font-weight:700;opacity:.95;margin-top:auto}.tv{font-size:1.45rem;font-weight:800;line-height:1.1}.ts{font-size:.68rem;opacity:.92}
+.hdr{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(135deg,#6741d9,#3b5bdb 60%,#1098ad);color:#fff;border:0;border-radius:24px;padding:14px 84px 14px 14px;margin:0 0 14px;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.hav{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.35)}.hav svg{display:block;width:100px;height:auto;margin:-2px 0 0 -18px}
+.hmain{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.hmain b{font-size:1.15rem}.hmain .s{color:#e7ecff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}.chips button{flex:none}
+.ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.gt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 10px 14px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(170deg,var(--card) 45%,var(--empty));box-shadow:0 4px 14px rgba(0,0,0,.1);overflow:hidden}
+.gt::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:var(--gc)}
+.gcat{position:absolute;top:14px;left:14px;font-size:.62rem;font-weight:800;color:var(--gc);text-transform:uppercase;letter-spacing:.05em}
+.gfl{position:absolute;top:12px;right:12px;font-size:.8rem;font-weight:700}
+.gn{font-weight:700;text-align:center;line-height:1.2;max-height:2.4em;overflow:hidden;font-size:.95rem}.gm{font-size:.72rem;color:var(--muted)}
+.gt.plus{border:2px dashed var(--accent);background:none;justify-content:center;color:var(--accent);font-size:2.6rem;min-height:180px;box-shadow:none}.gt.plus::before{display:none}
+.fullw{grid-column:1/-1}
+.bobp{animation:bob 2.2s ease-in-out infinite}.wob{animation:wob 1.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.d.mini::before{content:'⚡';position:absolute;top:1px;right:3px;font-size:.6rem}
+.wrap{border-radius:24px;padding:36px 20px;color:#fff;text-align:center;min-height:380px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.we{font-size:3.6rem}.wt{font-size:1.2rem;opacity:.92}.wbg{font-size:2.1rem;font-weight:800;line-height:1.15}.ws{opacity:.92}
+#app>.box:not(.q):not(.ring){border-left:6px solid var(--bc,#4dabf7)}
+#app>.box:not(.q):not(.ring):nth-child(6n+1){--bc:#ff6b6b;background:linear-gradient(135deg,rgba(255,107,107,.16),var(--card) 62%)}
+#app>.box:not(.q):not(.ring):nth-child(6n+2){--bc:#ffa94d;background:linear-gradient(135deg,rgba(255,169,77,.18),var(--card) 62%)}
+#app>.box:not(.q):not(.ring):nth-child(6n+3){--bc:#fab005;background:linear-gradient(135deg,rgba(255,212,59,.2),var(--card) 62%)}
+#app>.box:not(.q):not(.ring):nth-child(6n+4){--bc:#40c057;background:linear-gradient(135deg,rgba(105,219,124,.18),var(--card) 62%)}
+#app>.box:not(.q):not(.ring):nth-child(6n+5){--bc:#4dabf7;background:linear-gradient(135deg,rgba(77,171,247,.17),var(--card) 62%)}
+#app>.box:not(.q):not(.ring):nth-child(6n){--bc:#da77f2;background:linear-gradient(135deg,rgba(218,119,242,.17),var(--card) 62%)}
+.sec{background:linear-gradient(90deg,#3b5bdb,#ae3ec9,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
+button.on{background:linear-gradient(135deg,rgba(59,91,219,.2),rgba(174,62,201,.18))}
+#ok,#qa,#fa,#acc,#bi,#mqa,#deal{background:linear-gradient(135deg,#4c6ef5,#7950f2);color:#fff;border:0;font-weight:600}
+.ring{background:linear-gradient(135deg,rgba(52,168,83,.22),rgba(77,171,247,.14) 60%,var(--card))}
+#wfab{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:6;display:none}
+.wfab{width:58px;height:58px;border-radius:50%;padding:0;border:0;background:linear-gradient(135deg,#ff6b6b,#f59e0b);box-shadow:0 6px 16px rgba(0,0,0,.28);position:relative;display:flex;align-items:center;justify-content:center}
+.wdot{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;background:#e53935;border:2px solid #fff}
+#wcd{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:.6rem;background:var(--card);color:var(--text);border-radius:8px;padding:1px 6px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.wspin{animation:wsp 7s linear infinite}@keyframes wsp{to{transform:rotate(360deg)}}
+.wag{transform-box:fill-box;transform-origin:0% 100%;animation:wag .55s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.avb,.blink,.wag,.wspin,.bobp,.wob{animation:none}}
+.sec{font-size:1.3rem;margin:12px 0 14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:600}
+.top{margin-bottom:6px}
+.btn{display:inline-block;padding:9px 16px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600}
+.wa{background:#25d366}
+textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:.85rem;margin-top:8px}
+.ring{display:flex;align-items:center;gap:18px}
+.cat{transition:transform .15s}.cat:active{transform:scale(.98)}
+.glist{display:grid;gap:14px}
+.cat.big{min-height:160px;padding:20px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.cat.big .n{font-size:1.3rem}.cat.big .p{font-size:2.4rem}.cat.big .bar{height:14px;margin:8px 0}.cat.big .s{font-size:.9rem}
+.cat.big.plus{min-height:110px;border-left:2px dashed var(--accent)}
+.pb{flex:1 1 150px;text-align:left;padding:12px 14px;border-radius:14px}.pb.on{background:rgba(59,91,219,.12)}
+.hero{background:linear-gradient(135deg,#6741d9,#3b5bdb 55%,#1098ad);border-radius:22px;padding:22px 16px;margin:10px 0}
+.hero h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff}.hero p{color:#e7ecff}
+.ring{background:linear-gradient(135deg,rgba(52,168,83,.16),var(--card) 70%)}
+#nav button.on{background:rgba(59,91,219,.14);border-radius:16px}
+.chip{background:linear-gradient(135deg,#fff3bf,#ffd8a8);color:#5a3b00;border:0}
+#nav{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px 4px;z-index:5}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#222;color:#fff;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .3s;z-index:8;pointer-events:none}
+#nav button{flex:1;min-width:0;border:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.62rem;white-space:nowrap;color:var(--muted);padding:2px 0}
+#nav button.on{color:var(--accent);box-shadow:none}
+.q{background:linear-gradient(135deg,#fff3bf,#ffd8a8);color:#333;border:0}.q .s{color:#6b5b3a}
+.spin{background:linear-gradient(135deg,#ff6b6b,#f59e0b);color:#fff;border:0;font-weight:600}
+.fr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.fr:first-of-type{border-top:0}
+.fr .nm{flex:1;min-width:0}
+.edit{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:20px;align-items:start}
+@media(max-width:560px){.edit{grid-template-columns:1fr}}
+.opt{margin-bottom:10px}
+.opt>span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.opt button{padding:4px 10px;margin:0 4px 4px 0;font-size:.85rem}
+.opt button.sw{width:28px;height:28px;padding:0;border-radius:50%}
+#ad,#wh,#pin,#ob{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+#ad .c,#wh .c,#pin .c,#ob .c{background:var(--card);border-radius:18px;padding:22px;max-width:360px;text-align:center}
+#ad{background:rgba(0,0,0,.85)}#ad .c{width:100%;border:4px solid #fab005}
+#ad .tag{display:inline-block;background:#fab005;color:#222;border-radius:8px;padding:4px 14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(145px + env(safe-area-inset-bottom,0px));display:none;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 8px 6px 16px;z-index:8;width:max-content;max-width:92vw;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="undo" role="status"></div>
+<div id="wfab"></div>
+<canvas id="cf"></canvas>
+<div id="pin" role="dialog" aria-modal="true" aria-label="PIN-Eingabe"></div>
+<div id="ob" role="dialog" aria-modal="true" aria-label="Willkommen"></div>
+<div id="wh" role="dialog" aria-modal="true" aria-label="Glücksrad"></div>
+<div id="ad" role="dialog" aria-modal="true" aria-label="Werbung"><div class="c"><div class="tag">Werbung</div><div id="adb" style="margin:28px 0;font-size:1.4rem;font-weight:700"></div><button id="adx" disabled>Schließen</button></div></div>
+<script>
+const VISION_URL = "https://late-recipe-1060.hannesdittrich40.workers.dev";
+let ADMIN=false;const ADMIN_BUILD=false;
+const KEY='zielkalender-v1';
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const ST={g:'Ziel erreicht',o:'Ziel fast erreicht',r:'Ziel nicht erreicht'};
+const SK=['#f8d5b8','#e9b98f','#c98e63','#8d5a3b','#5b3a26','#f5c518'],HC=['#2b1d14','#6b4423','#d4a63a','#c0392b','#9aa0a6'],TC=['#3b5bdb','#e53935','#34a853','#f59e0b','#8e44ad','#2f3640'];
+const OPTS=[['Figur','base',['Mensch','Katze','Hund','Roboter','Alien','Bär','Einhorn','Drache']],['Hautfarbe / Fell','skin',SK],['Frisur','hair',['Keine','Kurz','Lang','Locken']],['Haarfarbe','hairC',HC],['Hut','hat',['Keiner','Kappe','Zylinder','Mütze','Krone','Zauberhut']],['Brille','gl',['Keine','Rund','Sonnenbrille']],['Oberteil','top',['T-Shirt','Hoodie','Jacke']],['Farbe Oberteil','topC',TC],['Hose','pant',['Lang','Shorts','Rock']],['Farbe Hose','pantC',TC],['Schuhe','shoe',TC]];
+const DEF={base:0,skin:1,hair:1,hairC:1,hat:0,gl:0,top:0,topC:0,pant:0,pantC:5,shoe:1};
+const ADS=['💧 Trink mehr Wasser! Dein Körper sagt Danke.','📚 Lesen macht schlau. Heute schon 10 Seiten?','😴 Guter Schlaf hilft jedem Ziel.','🥦 Gesund essen: ein Apfel am Tag.'];
+const SCHEMA=4,FEATURES={ads:true,demoPurchase:true};
+const freshState=()=>({goals:[],cur:null,avatar:{...DEF},adIn:2,adFree:false,adFreeUntil:0,seen:[],duels:[],open:false,int:[],fr:{},name:'',theme:'',myId:'',kcal:{goal:{kcal:0,p:0,c:0,f:0},days:{},tpl:[],custom:[],meals:[]}});
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const kcNum=v=>Math.max(0,Math.min(20000,Math.round((parseFloat(String(v??'').replace(',','.'))||0)*10)/10));
+const kcId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const kcItem=e=>({id:/^[\w-]+$/.test(e.id)?e.id:kcId(),n:String(e.n||'Eintrag').slice(0,60),k:kcNum(e.k),p:kcNum(e.p),c:kcNum(e.c),f:kcNum(e.f)});
+function kcFix(x){
+  x=obj(x);const g=obj(x.goal),list=a=>(Array.isArray(a)?a:[]).filter(e=>e&&typeof e==='object').map(kcItem);
+  return {goal:{kcal:kcNum(g.kcal),p:kcNum(g.p),c:kcNum(g.c),f:kcNum(g.f)},tpl:list(x.tpl),custom:list(x.custom),
+    meals:(Array.isArray(x.meals)?x.meals:[]).filter(m=>m&&typeof m==='object').map(m=>({id:/^[\w-]+$/.test(m.id)?m.id:kcId(),n:String(m.n||'Mahlzeit').slice(0,60),items:list(m.items)})).filter(m=>m.items.length),
+    days:Object.fromEntries(Object.entries(obj(x.days)).filter(([k])=>/^\d{4}-\d\d-\d\d$/.test(k)).map(([k,v])=>[k,list(v)]).filter(([,v])=>v.length))};
+}
+function migrate(x){
+  const s={...freshState(),...x};
+  s.avatar={...DEF,...obj(x.avatar)};s.fr=obj(s.fr);
+  ['seen','duels','int'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
+  s.goals=(Array.isArray(x.goals)?x.goals:[]).filter(g=>g&&typeof g==='object').map((g,i)=>({...g,
+    id:/^[\w-]+$/.test(g.id)?g.id:'g'+Date.now()+'-'+i,name:String(g.name||'Ziel'),freq:Math.max(1,Math.min(7,+g.freq||7)),
+    days:Object.fromEntries(Object.entries(obj(g.days)).filter(([,v])=>v==='g'||v==='o'||v==='r'))}));
+  s.kcal=kcFix(s.kcal);
+  if(!s.myId)s.myId='u'+Math.random().toString(36).slice(2,10);
+  s.v=SCHEMA;return s;
+}
+function loadState(){
+  let raw=null;
+  try{
+    raw=localStorage.getItem(KEY);if(!raw)return migrate({});
+    const x=JSON.parse(raw);if(!x||!Array.isArray(x.goals))throw 0;
+    if(x.v!==SCHEMA)localStorage.setItem(KEY+'-vor-migration',raw);
+    return migrate(x);
+  }catch(e){try{if(raw)localStorage.setItem(KEY+'-defekt',raw)}catch(_){}return migrate({})}
+}
+let S=loadState();
+applyTheme();
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+let view='home',cur=null,brush='g',vy=now.getFullYear(),vm=now.getMonth(),adding=false,armed=false,inv=false,buy=false,editAv=false,editDef=false;
+let db=null,uid=null,UP=null,players=[],names={};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function stats(days,prefix){const c={g:0,o:0,r:0};for(const k in days){if(prefix&&!k.startsWith(prefix))continue;if(c[days[k]]!==undefined)c[days[k]]++}const n=c.g+c.o+c.r;return{c,n,p:n?Math.round((c.g+c.o*.5)/n*100):null}}
+const adFree=()=>!FEATURES.ads||ADMIN||S.adFree||Date.now()<(S.adFreeUntil||0);
+function adBox(){
+  if(!FEATURES.ads)return '';
+  let h='<div class="box"><b>🚫 Werbung</b><p class="s" style="margin:6px 0 10px">';
+  if(S.adFree||ADMIN)h+='Werbung ist dauerhaft ausgeschaltet. Danke!';
+  else if(Date.now()<(S.adFreeUntil||0))h+='Werbefrei bis '+new Date(S.adFreeUntil).toLocaleDateString('de-DE')+'. Jeder neue Freund bringt eine weitere Woche ohne Werbung und 20 ⭐.';
+  else h+='Füge im Tab „Freunde“ einen neuen Freund hinzu und bekomme eine Woche ohne Werbung und 20 ⭐.';
+  h+='</p>';
+  if(FEATURES.demoPurchase&&!S.adFree&&!ADMIN)h+='<button id="buy">Werbung dauerhaft ausschalten – 1,99 € einmalig</button>';
+  if(FEATURES.demoPurchase&&buy&&!S.adFree)h+='<p class="s">Eine echte Bezahlung ist hier noch nicht angeschlossen. Dafür braucht die App einen Zahlungsanbieter. Zum Ausprobieren kannst du den Kauf simulieren.</p><button id="sim">Kauf simulieren (Demo)</button>';
+  return h+'</div>';
+}
+const pct=p=>p===null||p<0||p===undefined?'–':p+' %';
+const W={g:1,o:.5,r:0};
+function wk(k){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return dk(d)}
+function wend(mon){const d=new Date(mon+'T12:00:00');d.setDate(d.getDate()+6);return dk(d)}
+function weeks(g){const m={};for(const k in g.days){const w=wk(k);m[w]=(m[w]||0)+(W[g.days[k]]||0)}return m}
+function gst(g,prefix){
+  const f=g.freq||7;
+  if(f>=7)return stats(g.days,prefix);
+  const c=stats(g.days,prefix).c,m=weeks(g),today=dk(new Date());let sum=0,n=0;
+  for(const mon in m){const e=wend(mon);if(prefix&&!e.startsWith(prefix))continue;if(e<today||m[mon]>=f){sum+=Math.min(1,m[mon]/f);n++}}
+  return{c,n,p:n?Math.round(sum/n*100):null};
+}
+function wprog(g){const v=weeks(g)[wk(dk(new Date()))]||0;return 'Diese Woche '+String(v).replace('.',',')+'/'+(g.freq||7)}
+function parseFreq(t){
+  const N={ein:1,eine:1,zwei:2,drei:3,vier:4,'fünf':5,sechs:6,sieben:7};
+  let m=t.match(/(\d|ein|zwei|drei|vier|fünf|sechs|sieben)\s*-?\s*(?:mal|x|×)\s*(?:die|pro|in der|je|jede)?\s*woche/i),f=null;
+  if(m)f=/\d/.test(m[1])?+m[1]:N[m[1].toLowerCase()];
+  else{m=t.match(/jeden tag|täglich/i);if(m)f=7}
+  if(!m||!f)return null;
+  const name=t.replace(m[0],' ').replace(/^\s*mein ziel ist es,?\s*/i,'').replace(/\s+/g,' ').replace(/^[\s,.\-]+|[\s,.\-]+$/g,'');
+  return{f:Math.max(1,Math.min(7,f)),name:name||t};
+}
+function total(){const ps=[];let n=0;S.goals.forEach(g=>{n+=Object.keys(g.days).length;const s=gst(g);if(s.p!==null)ps.push(s.p)});return{n,p:ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):null}}
+const INT=['Sport','Lesen','Lernen','Gesundheit','Schlaf','Kreativ'];
+function weekPct(){const sc=[];for(const g of S.goals){const f=g.freq||7;let pts=0,n=0;for(let d=0;d<7;d++){const v=g.days[dk(new Date(Date.now()-d*864e5))];if(v){n++;pts+=W[v]}}if(f>=7){if(n)sc.push(pts/n)}else sc.push(Math.min(1,pts/f))}return sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*100):-1}
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function streaks(g){
+  const f=g.freq||7;
+  if(f>=7)return dayStreak(g);
+  const m=weeks(g),ok=mon=>(m[mon]||0)>=f,d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
+  let sk=0;while(!ok(dk(d))&&sk<3){d.setDate(d.getDate()-7);sk++}const state=sk<=1?'alive':sk===2?'gray':'dead';
+  let cur=0;while(ok(dk(d))){cur++;d.setDate(d.getDate()-7)}
+  let best=0,run=0,prev=null;
+  Object.keys(m).filter(ok).sort().forEach(k=>{const t=new Date(k+'T12:00:00');run=prev&&Math.round((t-prev)/864e5)===7?run+1:1;prev=t;if(run>best)best=run});
+  return{cur,best,u:'Wochen',state};
+}
+const GC=['#3b5bdb','#e8590c','#2f9e44','#ae3ec9','#1098ad','#e64980'];
+const today=()=>dk(new Date());
+const QUOTES=['Kleine Schritte zählen mehr als große Pläne.','Heute ist ein guter Tag, um anzufangen.','Dranbleiben schlägt Perfektion.','Jede grüne Markierung ist ein Versprechen, das du gehalten hast.','Auch ein langsamer Tag bringt dich weiter als ein ausgelassener.','Du musst nicht perfekt sein, nur beständig.','Was du heute tust, danken dir die kommenden Wochen.','Eine Flamme brennt, weil du sie täglich fütterst.','Fortschritt ist leise, aber er summiert sich.','Mach es so klein, dass du nicht Nein sagen kannst.','Dein zukünftiges Ich schaut dir gerade zu.','Ein Rückschlag ist nur ein Zwischenstopp.','Starte dort, wo du bist.','Gewohnheiten bauen dich, Tag für Tag.','Ein Anfang braucht keinen perfekten Moment.','Dein Tempo ist egal, solange du losgehst.','Wer heute übt, staunt morgen.','Aus Wiederholung wird Gewohnheit, aus Gewohnheit wird Stärke.','Du bist näher dran, als es sich anfühlt.','Erledige das Kleine, dann trägt es dich zum Großen.','Der schwerste Teil ist die erste Minute.','Mut ist, trotzdem zu starten.','Ein ehrlicher Versuch zählt mehr als ein perfekter Plan.','Wer dranbleibt, überholt die Wartenden.','Heute vorbereiten, morgen leichter haben.','Konzentration ist dein Superkraft-Schalter.','Mach das Wichtige zuerst, dann wird der Rest leicht.','Ruhe dich aus, aber gib nicht auf.','Ein freier Kopf beginnt mit einer erledigten Aufgabe.','Frag nach Hilfe, das ist Stärke.','Zeit nimmst du dir, sie fällt nicht vom Himmel.','Bewegung ist das beste Update für deine Laune.','Dein Körper dankt dir jede Runde.','Schweiß ist Fortschritt in flüssiger Form.','Stell dir die Schuhe vor die Tür und lauf.','Der erste Kilometer ist der Gegner, nicht der letzte.','Muskeln wachsen, wenn es anstrengend wird.','Gönn dir Pausen, dein Training braucht sie.','Heute ein bisschen besser als gestern.','Jeder Schritt auf dem Weg ist ein Sieg.','Atme tief ein, dann geh den nächsten Schritt.','Sport ist Zeit mit dir selbst.','Wer sich bewegt, bewegt auch seine Gedanken.','Die Couch gewinnt nur, wenn du ihr die Chance gibst.','Lernen ist Training für den Kopf.','Ein Fehler ist ein Lehrer in Verkleidung.','Fragen stellen heißt klüger werden.','Deine Neugier ist dein bester Lehrer.','Übe kurz, aber jeden Tag.','Verstehen kommt oft nach dem dritten Versuch.','Du wächst an dem, was dich fordert.','Wissen teilen macht dich stärker.','Gib dir Zeit, der Knoten löst sich.','Ein Schritt zurück gehört zum Anlauf.','Auch der längste Weg besteht aus einzelnen Schritten.','Dein Durchhalten wird belohnt, versprochen.','Ein schlechter Tag ist keine schlechte Woche.','Du hast schon Schwereres geschafft.','Nach jedem Regen kommt wieder Licht.','Stolpern ist erlaubt, liegenbleiben nicht.','Wenn es zäh wird, wird es bald besser.','Dein Wille ist stärker als deine Müdigkeit.','Mach es heute, auch wenn es nur ein bisschen ist.','Ein Funke reicht, um das Feuer zu entfachen.','Das Leben ist bunter, wenn du etwas wagst.','Freu dich über kleine Dinge, sie sind die großen.','Heute ist ein neuer Versuch.','Sei freundlich zu dir, du machst das gut.','Dankbarkeit färbt jeden Tag heller.','Ein guter Moment ist schon genug für einen guten Tag.','Das Schönste passiert oft ungeplant.','Lass dich nicht von gestern aufhalten.','Zuversicht ist Training für das Herz.','Du darfst stolz auf dich sein.','Ein Ziel ohne Plan bleibt ein Wunsch.','Teile große Ziele in kleine Etappen.','Wer ein Ziel hat, findet den Weg dorthin.','Erfolg ist, wenn du heute wieder erscheinst.','Konstanz schlägt Intensität.','Schreibe deine Ziele auf, dann gehören sie dir.','Dein Weg muss nicht gerade sein, nur vorwärts.','Wer Ziele feiert, bleibt motiviert.','Aus Plänen werden Taten, wenn du anfängst.','Etappensieg: Du hast es heute getan.','Mit Kaffee geht alles etwas leichter.','Pause machen ist auch eine Leistung.','Montag ist auch nur ein Tag.','Dein inneres Faultier darf heute Pause machen.','Ein bisschen Chaos gehört zum Plan.','Hauptsache, du hast es versucht.','Mehr Mut, weniger Ausreden.','Das Sofa läuft dir nicht weg.','Schlaf gut, morgen geht es weiter.','Ein neuer Tag, ein neuer Haken im Kalender.','Du darfst deinen Weg ändern.','Neues beginnt mit einem mutigen Schritt.','Wer losließt, hat die Hände frei.','Deine Komfortzone ist gemütlich, aber klein.','Veränderung fühlt sich erst fremd an, dann normal.','Heute pflanzt du, was später wächst.'];
+const XP={g:10,o:5,r:0};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.opacity=0},2600)}
+function lvInfo(xp){let l=1,need=50,x=xp;while(x>=need){x-=need;l++;need=50+10*(l-1)}return{l,x,need}}
+function gainXp(g,k){
+  S.xpd=S.xpd||{};const id=g.id+'|'+k,v=XP[g.days[k]]||0,had=id in S.xpd,old=S.xpd[id]||0;let add=0;
+  if(!had){S.marks=(S.marks||0)+1;chEvent('marks')}
+  if(v>old){add+=v-old;if(v===XP.g)chEvent('greens');if(wk(k)===wk(today()))bossHit(Math.max(1,Math.round((v-old)*.3)))}
+  S.xpd[id]=Math.max(old,v);
+  const f=g.freq||7;
+  if(f<7){const mon=wk(k),wid='w|'+g.id+'|'+mon;if(!S.xpd[wid]&&(weeks(g)[mon]||0)>=f){S.xpd[wid]=20;add+=20}}
+  if(add){
+    S.xp=(S.xp||0)+add;S.wxp=S.wxp||{};const cm=wk(today());S.wxp[cm]=(S.wxp[cm]||0)+add;
+    const L=lvInfo(S.xp).l,o=S.lvl||1;
+    if(L>o){S.stars=(S.stars||0)+5*(L-o);S.lvl=L;lvUp=true;confetti(120);toast('\ud83c\udf89 Level '+L+'! +'+5*(L-o)+' \u2b50')}else toast('+'+add+' XP');
+  }
+  chkBadges();chkRoutines();chkRewards();chkBets();
+}
+function lvBox(){
+  const i=lvInfo(S.xp||0);
+  return '<div class="box" style="margin:0 0 14px"><b>Level '+i.l+'</b> <span class="s">'+i.x+' / '+i.need+' XP</span><div class="bar"><i style="width:'+Math.round(i.x/i.need*100)+'%;background:var(--accent)"></i></div><p class="s" style="margin:6px 0 0">Grün gibt 10 XP, Orange 5 XP, ein geschafftes Wochenziel 20 XP. Jeder Levelaufstieg bringt 5 ⭐.</p></div>';
+}
+const QH=['Ausreden brennen keine Kalorien.','Niemand erledigt das für dich. Los.','Keine Lust ist keine Ausrede.','Disziplin heißt: tun, auch wenn es nervt.','Dein Kalender hat Lücken. Füll sie.','Heute wird nicht verhandelt, heute wird geliefert.','Motivation kommt und geht. Disziplin bleibt.','Weniger Reden, mehr Haken im Kalender.','Wer nur wartet, bis es leicht wird, wartet ewig.','Du schuldest deinem Ziel heute etwas.','Müde? Dann fang trotzdem an. Der Rest kommt von allein.','Morgen ist nur ein anderes Wort für nie, wenn du heute nicht anfängst.','Dein Plan bringt nichts, solange er nur im Kopf steht.','Kein Tag ohne Beweis, dass du es ernst meinst.','Zweifel ist laut. Handeln ist lauter.','Du kannst Gründe liefern oder Ergebnisse. Such dir was aus.','Komfort hat noch nie ein Ziel erreicht.','Steh auf, zieh dich an, mach es. Fertig.','Heute zählt, nicht dein Vorhaben von gestern.','Wenn es leicht wäre, hätte es jeder. Zeig, dass du dranbleibst.','Jede ausgelassene Gelegenheit ist ein Punkt für deine Ausreden.','Deine Serie wartet. Lass sie nicht verhungern.','Hör auf zu planen, fang an zu liefern.','Ein Haken im Kalender kostet dich fünf Minuten. Also?','Nicht schön reden. Machen.','Du bist stärker als dein innerer Schweinehund. Beweise es heute.','Der einzige schlechte Tag ist der, an dem du es gar nicht versuchst.','Anstrengung ist der Preis. Zahl ihn.','Willst du Ergebnisse, brauchst du Wiederholungen. Weiter.','Keine Ausreden mehr, nur noch dieser eine Schritt.'];
+const Q=()=>{const my=S.myq||[];if(S.qStyle==='own'&&my.length)return my;const b=S.qStyle==='hard'?QH:S.qStyle==='fun'?QF:S.qStyle==='wise'?QW:S.qStyle==='mix'?QUOTES.concat(QH):QUOTES;return my.length?b.concat(my):b};
+const fmtD=k=>k.slice(8)+'.'+k.slice(5,7)+'.'+k.slice(0,4);
+const offDay=k=>!ADMIN&&(k<S.start||k>today());
+function ensureStart(){bossState();if(chkBets())save();if(!window._pi){window._pi=1;initPin()}if(typeof Android!=='undefined'&&S.rem&&S.rem.on&&!window._rm){window._rm=1;try{Android.setReminder(1,S.rem.h,S.rem.m)}catch(e){}}if(!S.name&&!(ADMIN_BUILD&&!ADMIN)&&!window._ob){window._ob=1;showOb()}if(S.start)return;let m=today();S.goals.forEach(g=>{for(const k in g.days)if(k<m)m=k});S.start=m;save()}
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim().slice(0,60):''};
+function defBox(g){const d=g.def||{};return '<div class="box" style="margin:0 0 12px"><b>Was bedeutet was?</b><p class="s" style="margin:4px 0 8px">Lege für dieses Ziel fest, wann es als erreicht gilt. Beispiel Schlaf: 8 Stunden, 7 Stunden, weniger.</p>'+[['g','✅ Ziel erreicht','z. B. 8 Stunden Schlaf'],['o','🟠 Ziel fast erreicht','z. B. 7 Stunden'],['r','❌ Ziel nicht erreicht','z. B. weniger als 7 Stunden']].map(([k,l,ph])=>'<label class="s">'+l+'</label><input data-def="'+k+'" value="'+esc(d[k]||'')+'" maxlength="60" placeholder="'+ph+'" style="margin:2px 0 8px">').join('')+'</div>'}
+const pinHash=v=>{let a=0x9e3779b9,b=0x85ebca6b;for(let r=0;r<2000;r++)for(let i=0;i<v.length;i++){a=Math.imul(a^v.charCodeAt(i),2654435761);b=Math.imul(b^a,1597334677);a^=b>>>13}return (a>>>0).toString(36)+(b>>>0).toString(36)};
+function initPin(){
+  if(!ADMIN_BUILD)return;
+  const o=document.getElementById('pin'),first=!S.pinH;
+  o.style.display='flex';
+  o.innerHTML='<div class="c"><div class="tag">Admin-Version 🔧</div><p>'+(first?'Lege deine PIN fest (4 bis 12 Ziffern):':'PIN eingeben:')+'</p><input id="pi" type="password" inputmode="numeric" maxlength="12" style="text-align:center"><p class="s" id="pe" style="min-height:1.3em"></p><button id="po" class="spin">'+(first?'PIN speichern':'Entsperren')+'</button></div>';
+  const go=()=>{const v=document.getElementById('pi').value,e=document.getElementById('pe');
+    if(!/^\d{4,12}$/.test(v)){e.textContent='Bitte 4 bis 12 Ziffern.';return}
+    const h=pinHash(v);
+    if(first){S.pinH=h;save()}else if(S.pinH!==h){e.textContent='Falsche PIN.';return}
+    ADMIN=true;o.style.display='none';o.innerHTML='';render()};
+  document.getElementById('po').onclick=go;
+  document.getElementById('pi').onkeydown=ev=>{if(ev.key==='Enter')go()};
+}
+const APP_LINK='https://claude.ai/artifact/3LwyxR5V8uDE2hsJZZ6P5a';
+let AC=null,lvUp=false;
+let MG=null;
+function audio(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9;
+    const dl=AC.createDelay(),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.16;fb.gain.value=.28;wet.gain.value=.3;
+    MG.connect(AC.destination);MG.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination)}
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+function tone(f,t,d,o){
+  o=o||{};const a=audio(),s=a.currentTime+t,v=o.v||.16;
+  [[1,1],[2,.28],[3,.1]].forEach(([m,k])=>{
+    const os=a.createOscillator(),g=a.createGain();os.type='sine';
+    os.frequency.setValueAtTime(f*m,s);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to*m,s+d);
+    g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v*k,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);
+    os.connect(g);g.connect(MG);os.start(s);os.stop(s+d+.05);
+  });
+}
+function sfx(n){
+  if(S.sound===false)return;
+  try{
+    const C4=261.63,E4=329.63,G4=392,B4=493.88,C5=523.25,E5=659.25,G5=783.99,B5=987.77,C6=1046.5,D6=1174.7,E6=1318.5,G6=1568;
+    if(n==='ok'){[[C5,0],[E5,.09],[G5,.18],[C6,.27]].forEach(([f,t])=>tone(f,t,.35));[C6,E6,G6].forEach(f=>tone(f,.38,.9,{v:.09}))}
+    else if(n==='meh'){tone(G4,0,.3,{v:.14});tone(B4,.14,.45,{v:.14})}
+    else if(n==='no'){tone(E4,0,.35,{v:.12});tone(C4,.2,.6,{v:.12})}
+    else if(n==='add'){[G5,B5,D6].forEach((f,i)=>tone(f,i*.08,.5,{v:.12}))}
+    else if(n==='level'){[[C5,0],[E5,.1],[G5,.2],[C6,.3],[G5,.42],[C6,.52]].forEach(([f,t])=>tone(f,t,.32));[C6,E6,G6].forEach(f=>tone(f,.66,1.2,{v:.1}))}
+    else if(n==='win'){[C5,E5,G5,C6,E6].forEach((f,i)=>tone(f,i*.07,.5,{v:.12}));[G5,C6,E6,G6].forEach(f=>tone(f,.4,1,{v:.08}))}
+    else if(n==='pop'){tone(500,0,.14,{v:.12,to:900})}
+    else if(n==='tick'){tone(1800,0,.04,{v:.04})}
+  }catch(e){}
+}
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const normName=n=>n.toLowerCase().replace(/\u00e4/g,'ae').replace(/\u00f6/g,'oe').replace(/\u00fc/g,'ue').replace(/\u00df/g,'ss').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+async function kdf(pw,salt,label){const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt+label),iterations:150000,hash:'SHA-256'},km,256)}
+const aesKey=(ak,use)=>crypto.subtle.importKey('raw',unb64(ak),'AES-GCM',false,[use]);
+async function encWith(ak,obj){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(ak,'encrypt'),enc.encode(JSON.stringify(obj)));return b64(iv)+'.'+b64(ct)}
+async function decWith(ak,t){const[i,c]=t.split('.'),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(i)},await aesKey(ak,'decrypt'),unb64(c));return JSON.parse(dec.decode(pt))}
+function snapshot(){const o={...S};['ak','salt','acct','pinH'].forEach(k=>delete o[k]);return o}
+async function dbWait(){await new Promise(r=>{const t0=Date.now();(function w(){if((db&&uid)||typeof claude==='undefined'||Date.now()-t0>4000)r();else setTimeout(w,200)})()});return !!(db&&uid&&window.crypto&&crypto.subtle)}
+async function createAcct(name,pw){
+  if(!await dbWait())return 'nodb';
+  try{
+    const key=normName(name),ref=db.doc('accounts/'+key),a=await ref.acquire({ttlMs:8000});
+    if(!a.acquired)return 'taken';
+    const sn=await ref.get();if(sn.exists&&sn.data()&&sn.data().auth)return 'taken';
+    const salt=b64(crypto.getRandomValues(new Uint8Array(16))),auth=b64(await kdf(pw,salt,'auth')),ak=b64(await kdf(pw,salt,'enc'));
+    await ref.set({name,salt,auth,data:await encWith(ak,snapshot()),t:Date.now()});
+    S.ak=ak;S.salt=salt;S.acct=key;
+    return 'ok';
+  }catch(e){return 'error'}
+}
+async function loginAcct(name,pw){
+  if(!await dbWait())return{r:'nodb'};
+  try{
+    const sn=await db.doc('accounts/'+normName(name)).get();
+    if(!sn.exists)return{r:'none'};
+    const d=sn.data();
+    if(b64(await kdf(pw,d.salt,'auth'))!==d.auth)return{r:'wrong'};
+    const ak=b64(await kdf(pw,d.salt,'enc'));
+    return{r:'ok',d,ak,data:d.data?await decWith(ak,d.data):null};
+  }catch(e){return{r:'error'}}
+}
+let syncT=null;
+function acctSync(){
+  if(!S.acct||!db||!S.ak)return;
+  clearTimeout(syncT);
+  syncT=setTimeout(async()=>{try{await db.doc('accounts/'+S.acct).update({data:await encWith(S.ak,snapshot()),t:Date.now()})}catch(e){}},2500);
+}
+function exportBackup(){return 'ZKB1:'+b64(enc.encode(JSON.stringify(snapshot()))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function importBackup(t){
+  const m=String(t).match(/ZKB1:([A-Za-z0-9_-]+)/);if(!m)return false;
+  try{
+    let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const d=JSON.parse(dec.decode(unb64(b)));
+    return importData(d);
+  }catch(e){return false}
+}
+function replaceState(d){const pin=S.pinH;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(pin)S.pinH=pin}
+function importData(d){if(!d||!Array.isArray(d.goals))return false;replaceState(migrate(d));save();return true}
+function downloadJson(){
+  const u=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download='zielkalender-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function acctBox(){
+  const online=typeof claude!=='undefined';
+  let h='<div class="box"><b>\u2601\ufe0f Konto</b>';
+  if(S.acct)h+='<p class="s" style="margin:6px 0 0">Angemeldet als <b>'+esc(S.name)+'</b>. Dein Fortschritt wird verschl\u00fcsselt online gesichert. Auf einem neuen Ger\u00e4t meldest du dich mit Name und Passwort an.</p>';
+  else if(online)h+='<p class="s" style="margin:6px 0 8px">Dein Profil liegt nur auf diesem Ger\u00e4t. Lege ein Passwort fest, damit du es sp\u00e4ter wiederherstellen kannst.</p><input id="apw" type="password" maxlength="40" placeholder="Passwort (mindestens 6 Zeichen)"><p class="s" id="am" style="min-height:1.2em"></p><button id="acc">Konto sichern</button>';
+  else h+='<p class="s" style="margin:6px 0 0">Online-Konten gibt es nur in der Web-Version. Sichere deinen Fortschritt hier mit dem Backup-Code.</p>';
+  return h+'</div><div class="box"><b>💾 Backup</b><p class="s" style="margin:6px 0 8px">Mit dem Code holst du deinen Fortschritt nach einer Neuinstallation zur\u00fcck.</p><div class="row"><button id="bk">Backup-Code erstellen</button><button id="bjd">JSON speichern</button><label class="s">JSON laden <input id="bjf" type="file" accept=".json,application/json"></label></div><textarea id="bkt" rows="3" readonly style="display:none"></textarea><textarea id="bit" rows="2" placeholder="Backup-Code hier einf\u00fcgen"></textarea><div class="row" style="margin:8px 0 0"><button id="bi">Backup einspielen</button></div></div>';
+}
+function showOb(mode){
+  const online=typeof claude!=='undefined';mode=mode||(online?'new':'local');
+  const o=document.getElementById('ob');o.style.display='flex';
+  const tab=(m,l)=>'<button data-om="'+m+'" class="'+(mode===m?'on':'')+'">'+l+'</button>';
+  let h='<div class="c"><div class="tag">Willkommen</div><div class="row" style="justify-content:center;margin:10px 0 6px">'+(online?tab('new','Neu hier')+tab('in','Anmelden'):tab('local','Neu hier'))+tab('restore','Backup')+'</div>';
+  if(mode==='restore')h+='<textarea id="obk" rows="3" placeholder="Backup-Code hier einf\u00fcgen"></textarea><p class="s" id="oe" style="min-height:1.3em"></p><button id="oo" class="spin">Backup einspielen</button>';
+  else{
+    h+='<input id="on" maxlength="20" placeholder="Name" style="text-align:center;margin:6px 0">';
+    if(mode!=='local')h+='<input id="op" type="password" maxlength="40" placeholder="Passwort (mindestens 6 Zeichen)" style="text-align:center;margin:0 0 4px">';
+    h+='<p class="s" id="oe" style="min-height:1.3em"></p><p class="s">'+(mode==='new'?'Name und Passwort sind dein Konto. Der Name ist einmalig und fest.':mode==='in'?'Melde dich mit Name und Passwort an, um deinen Fortschritt zur\u00fcckzuholen.':'Der Name ist fest. Online-Konten gibt es nur in der Web-Version. Sichere deinen Fortschritt in den Einstellungen mit einem Backup-Code.')+'</p><button id="oo" class="spin">'+(mode==='in'?'Anmelden':'Profil erstellen')+'</button>';
+    if(online&&mode==='new')h+='<div style="margin-top:10px"><button id="ol">Ohne Online-Konto weitermachen</button></div>';
+  }
+  o.innerHTML=h+'</div>';
+  o.querySelectorAll('[data-om]').forEach(b=>b.onclick=()=>showOb(b.dataset.om));
+  const err=m=>{document.getElementById('oe').textContent=m};
+  const done=()=>{o.style.display='none';o.innerHTML='';sfx('win');render()};
+  const fin=n=>{S.name=n;S.nameLocked=true;save();done()};
+  const chk=n=>{if(n.length<3||!/^[A-Za-z0-9\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df ._-]+$/.test(n)||!normName(n)){err('3 bis 20 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt, Strich.');return false}return true};
+  const nm=()=>document.getElementById('on').value.trim().replace(/\s+/g,' ');
+  const go=async()=>{
+    const b=document.getElementById('oo');
+    if(mode==='restore'){if(importBackup(document.getElementById('obk').value))done();else err('Kein g\u00fcltiger Backup-Code.');return}
+    const n=nm();if(!chk(n))return;
+    if(mode==='local'){fin(n);return}
+    const pw=document.getElementById('op').value;
+    if(pw.length<6){err('Das Passwort braucht mindestens 6 Zeichen.');return}
+    b.disabled=true;err('Einen Moment \u2026');
+    if(mode==='new'){
+      const r=await createAcct(n,pw);b.disabled=false;
+      if(r==='ok')fin(n);
+      else if(r==='taken')err('Der Name ist schon vergeben. Nimm einen anderen oder melde dich an.');
+      else err('Online speichern klappt gerade nicht (zum Beispiel nur Lesezugriff). Du kannst ohne Online-Konto weitermachen.');
+      return;
+    }
+    const r=await loginAcct(n,pw);b.disabled=false;
+    if(r.r==='ok'){if(r.data)replaceState(migrate({...S,...r.data}));S.name=r.d.name;S.nameLocked=true;S.acct=normName(n);S.ak=r.ak;S.salt=r.d.salt;if(!S.fr)S.fr={};save();done()}
+    else err(r.r==='none'?'Dieses Konto gibt es nicht.':r.r==='wrong'?'Name oder Passwort stimmt nicht.':'Anmelden klappt gerade nicht. Versuch es nochmal.');
+  };
+  document.getElementById('oo').onclick=go;
+  const ol=document.getElementById('ol');if(ol)ol.onclick=()=>{const n=nm();if(!chk(n))return;fin(n)};
+  const inp=document.getElementById('on');if(inp)inp.onkeydown=e=>{if(e.key==='Enter')go()};
+}
+const CATS=[['sleep','😴','Schlaf','#5c7cfa'],['sport','🏃','Sport','#f76707'],['free','🎮','Freizeit','#ae3ec9'],['read','📚','Lesen','#1c7ed6'],['learn','🎓','Lernen','#f59f00'],['food','🥗','Ern\u00e4hrung','#2f9e44'],['health','💧','Gesundheit','#15aabf'],['work','💼','Arbeit','#495057'],['money','💰','Finanzen','#099268'],['other','\u2b50','Sonstiges','#e64980']];
+const CATRX=[['sleep',/schlaf|bett|aufstehen|ausschlafen/i],['sport',/sport|gym|lauf|jogg|training|fitness|yoga|radfahr|schwimm|workout|fu\u00dfball|krafttraining/i],['read',/lesen|buch|lektüre|seiten/i],['learn',/lern|vokabel|uni\b|schule|studi|kurs|sprache|hausaufgabe/i],['food',/essen|ern\u00e4hr|obst|gem\u00fcse|kalorien|wasser|trinken|zucker|kochen/i],['health',/arzt|medik|vitamin|gesund|meditier|z\u00e4hne|sonne|spazier/i],['work',/arbeit|job|projekt|b\u00fcro|bewerbung|karriere/i],['money',/spar|geld|budget|finanz|aktie/i],['free',/freizeit|spiel|film|hobby|freund|zocken|musik|malen|zeichnen/i]];
+const guessCat=n=>{for(const [k,rx] of CATRX)if(rx.test(n))return k;return 'other'};
+const catOf=g=>CATS.find(c=>c[0]===(g.cat||guessCat(g.name)))||CATS[9];
+const SELSTYLE='width:100%;margin-top:8px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit';
+let catFilter='all';
+const COACH={soft:{n:'Sanfter Coach',e:'🌸',ok:['Das hast du toll gemacht!','Schön, weiter so!','Ein Schritt nach dem anderen, super.'],meh:['Fast geschafft, das zählt trotzdem.','Auch ein halber Erfolg ist Fortschritt.'],no:['Nicht schlimm, morgen ist ein neuer Tag.','Atme durch, du schaffst das wieder.'],tip:['Sei heute freundlich zu dir.','Kleine Schritte reichen.']},drill:{n:'Drill-Coach',e:'💪',ok:['Geliefert. Weiter!','Sauber. Nicht nachlassen.','Das war das Minimum, jetzt mehr.'],meh:['Fast ist nicht erreicht. Nächstes Mal komplett.','Halbe Sachen, halbe Ergebnisse.'],no:['Keine Ausreden, morgen liefern.','Schwach. Hol es dir zurück.'],tip:['Heute wird geliefert.','Kein Platz für Ausreden.']},fun:{n:'Spaß-Coach',e:'🤪',ok:['Boom! Du Legende!','Die Konfetti-Kanone ist bereit!','Wer ist hier der Boss? Du!'],meh:['Fast! Der Keks war schon in der Hand.','Halb gewonnen ist auch gewonnen, ein bisschen.'],no:['Ups. Das Sofa hat gewonnen. Revanche morgen!','Chips zählen leider nicht als Ziel.'],tip:['Heute ein Ziel, morgen ein Titel.','Dein Ich von morgen sagt Danke.']},wise:{n:'Weiser Coach',e:'🦉',ok:['Beständigkeit ist die stille Kraft.','Ein guter Tag formt ein gutes Jahr.'],meh:['Auch das Unvollkommene führt voran.','Der Weg zählt mehr als der Punkt.'],no:['Wer fällt, lernt zu stehen.','Ein Tag bestimmt nicht den Weg.'],tip:['Prüfe heute, was wirklich zählt.','Ruhe und Wiederholung sind der Weg.']}};
+const coach=()=>COACH[S.coach]||COACH.soft;
+const say=k=>{const a=coach()[k];return a[Math.floor(Math.random()*a.length)]};
+const QF=['Heute ist ein guter Tag für kleine Heldentaten.','Dein Sofa vermisst dich nicht. Es hat Netflix.','Plot-Twist: Du ziehst es heute durch.','Fortschritt steht dir.','Wenn Motivation ein Auto wäre, wärst du am Steuer.','Ein Haken im Kalender macht mehr Spaß als ein Like.','Dein inneres Faultier hat heute Urlaub. Du nicht.','Kaffee? Check. Ziel? Gleich auch Check.','Heute bist du der Boss, nicht dein Wecker.','Superkraft aktiviert: Dranbleiben.','Zähneputzen hast du auch geschafft. Das hier schaffst du auch.','Die Welt braucht mehr Leute, die ihre Gewohnheiten feiern.'];
+const QW=['Wer den Tag lenkt, lenkt das Jahr.','Gewohnheit ist der Pinsel, mit dem du dein Leben malst.','Der Weg entsteht beim Gehen.','Geduld ist die Schwester der Stärke.','Wiederholung ist die Mutter der Meisterschaft.','Was du täglich übst, wird dein Wesen.','Nicht Eile bringt ans Ziel, sondern Richtung.','Ein ruhiger Geist trägt weiter als ein hastiger.','Kleine Tropfen höhlen den Stein.','Am Ende zählt, wer du wirst, nicht was du erledigst.','Ordnung im Tun bringt Ruhe im Kopf.','Beginne, dann klärt sich der Weg.'];
+function coachBox(){return '<div class="box"><b>🧑‍🏫 Coach</b><div class="row" style="margin:10px 0 6px">'+Object.keys(COACH).map(k=>'<button data-co="'+k+'" class="'+((S.coach||'soft')===k?'on':'')+'">'+COACH[k].e+' '+COACH[k].n+'</button>').join('')+'</div><div class="s">Der Coach bestimmt den Ton von Reaktionen, Tipps und Sprüchen.</div></div>'}
+function miniLeft(g){const mon=wk(today());let c=0;for(let i=0;i<7;i++)if(g.mini&&g.mini[addDays(mon,i)])c++;return Math.max(0,2-c)}
+function markDay(g,k){
+  const mini=brush==='mini',val=mini?'o':brush;
+  if(g.days[k]===val&&(!mini||(g.mini&&g.mini[k]))){delete g.days[k];if(g.mini)delete g.mini[k];return}
+  if(mini){const mon=wk(k);let c=0;for(let i=0;i<7;i++){const d=addDays(mon,i);if(g.mini&&g.mini[d]&&d!==k)c++}if(c>=2)return toast('Mini-Version: höchstens 2× pro Woche');(g.mini=g.mini||{})[k]=true}else if(g.mini)delete g.mini[k];
+  g.days[k]=val;lvUp=false;gainXp(g,k);
+  sfx(lvUp?'level':val==='g'?'ok':val==='o'?'meh':'no');if(val==='g')confetti(50);
+  if(!lvUp)toast(coach().e+' '+say(val==='g'?'ok':val==='o'?'meh':'no'));
+}
+function betBox(g){
+  const cm=wk(today()),b=g.bet,need=g.freq<7?g.freq:5;let c=0;for(let i=0;i<7;i++)if(g.days[addDays(cm,i)]==='g')c++;
+  if(b&&b.wk===cm)return '<div class="box"><b>🎲 Wette</b><p style="margin:6px 0 0">'+(b.paid?'Gewonnen! +'+b.amt*2+' ⭐':'Einsatz '+b.amt+' ⭐: schaffe diese Woche '+need+' ✅ ('+Math.min(c,need)+'/'+need+'). Gewinn: '+b.amt*2+' ⭐')+'</p></div>';
+  return '<div class="box"><b>🎲 Wette</b><p class="s" style="margin:6px 0 8px">Setze Sterne darauf, dass du diese Woche '+need+' ✅ schaffst. Gewinnst du, bekommst du das Doppelte. Verlierst du, sind die Sterne weg.</p><div class="row">'+[5,10,20].map(a=>'<button data-bet="'+a+'">'+a+' ⭐</button>').join('')+'</div></div>';
+}
+function chkBets(){
+  const cm=wk(today());let ch=false;
+  S.goals.forEach(g=>{const b=g.bet;if(!b||b.done)return;const need=g.freq<7?g.freq:5;let c=0;for(let i=0;i<7;i++)if(g.days[addDays(b.wk,i)]==='g')c++;
+    if(c>=need){b.done=true;b.paid=true;S.stars=(S.stars||0)+b.amt*2;toast('🎲 Wette gewonnen! +'+b.amt*2+' ⭐');confetti(100);sfx('win');ch=true}
+    else if(b.wk!==cm){b.done=true;toast('🎲 Wette auf „'+g.name+'“ verloren');ch=true}});
+  return ch;
+}
+const BOSS=[['Schlamm-Golem','🗿'],['Faulheits-Drache','🐲'],['Chaos-Krake','🦑'],['Ausreden-Geist','👻'],['Sofa-Troll','🧌'],['Müdigkeits-Monster','👾'],['Aufschieber-Zombie','🧟']];
+function bossState(){
+  const cm=wk(today());let b=S.boss;
+  if(!b||b.wk!==cm){const n=Math.max(1,S.goals.length),max=20+8*n;S.boss=b={wk:cm,hp:max,max,i:Math.floor(new Date(cm+'T12:00:00')/6048e5)%BOSS.length,won:false}}
+  return b;
+}
+function bossHit(d){const b=bossState();if(b.won||!d)return;b.hp=Math.max(0,b.hp-d);if(b.hp===0){b.won=true;S.stars=(S.stars||0)+15;toast('⚔️ Boss besiegt! +15 ⭐');confetti(150);sfx('level')}}
+function bossBox(){
+  const b=bossState(),B=BOSS[b.i],left=7-((new Date().getDay()+6)%7);
+  return '<div class="box"><div class="row" style="margin:0;justify-content:space-between"><b>⚔️ Wochen-Boss</b><span class="s">noch '+left+(left>1?' Tage':' Tag')+'</span></div><div style="display:flex;align-items:center;gap:14px;margin-top:8px"><div style="font-size:3rem'+(b.won?';filter:grayscale(1);opacity:.5':'')+'">'+B[1]+'</div><div style="flex:1"><b>'+B[0]+'</b><div class="bar" style="height:14px"><i style="width:'+Math.round(b.hp/b.max*100)+'%;background:linear-gradient(90deg,#e53935,#ff8787)"></i></div><div class="s">'+(b.won?'Besiegt! Nächste Woche kommt ein neuer Gegner.':b.hp+' / '+b.max+' Lebenspunkte · ✅ = 3 Schaden, 🟠 = 2')+'</div></div></div></div>';
+}
+function lifeBox(){
+  const cs=CATS.filter(c=>S.goals.some(g=>catOf(g)[0]===c[0])),cur=wk(today());
+  if(cs.length<3)return '<div class="box"><b>🕸️ Lebensrad</b><p class="s" style="margin:6px 0 0">Lege Ziele in mindestens 3 Kategorien an, dann siehst du hier, wie ausgewogen du bist.</p></div>';
+  const val=c=>{const a=[];for(let i=0;i<4;i++)S.goals.filter(g=>catOf(g)[0]===c[0]).forEach(g=>{const v=weekScore(g,addDays(cur,-7*i));if(v!==null)a.push(v)});return a.length?a.reduce((x,y)=>x+y,0)/a.length:0};
+  const n=cs.length,R=66,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[(100+r*Math.cos(a)).toFixed(1),(100+r*Math.sin(a)).toFixed(1)]};
+  let h='<svg viewBox="0 0 200 200" width="100%" style="max-width:300px;display:block;margin:8px auto">';
+  [.33,.66,1].forEach(f=>{h+='<polygon points="'+cs.map((c,i)=>pt(i,R*f).join(',')).join(' ')+'" fill="none" stroke="var(--line)"/>'});
+  cs.forEach((c,i)=>{const e=pt(i,R),l=pt(i,R+17);h+='<line x1="100" y1="100" x2="'+e[0]+'" y2="'+e[1]+'" stroke="var(--line)"/><text x="'+l[0]+'" y="'+l[1]+'" font-size="9" text-anchor="middle" dominant-baseline="central" fill="currentColor">'+c[2]+'</text>'});
+  h+='<polygon points="'+cs.map((c,i)=>pt(i,Math.max(4,R*val(c))).join(',')).join(' ')+'" fill="rgba(77,171,247,.35)" stroke="#4dabf7" stroke-width="2"/>';
+  cs.forEach((c,i)=>{const q=pt(i,Math.max(4,R*val(c)));h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.2" fill="'+c[3]+'"/>'});
+  return '<div class="box"><b>🕸️ Lebensrad</b> <span class="s">Schnitt der letzten 4 Wochen</span>'+h+'</svg></div>';
+}
+function insightBox(){
+  const out=[],gs=S.goals.filter(g=>Object.keys(g.days).length>=6);
+  for(const a of gs)for(const b of gs){if(a===b)continue;let ya=0,na=0,yb=0,nb=0,t=0;Object.keys(a.days).forEach(k=>{if(!b.days[k])return;t++;const A=a.days[k]==='g',B=b.days[k]==='g';if(A){na++;if(B)ya++}else{nb++;if(B)yb++}});
+    if(t>=8&&na>=3&&nb>=3){const p1=ya/na,p2=yb/nb;if(p1-p2>=.25)out.push({d:p1-p2,t:'An Tagen, an denen „'+a.name+'“ klappt, klappt „'+b.name+'“ in '+Math.round(p1*100)+' % der Fälle (sonst '+Math.round(p2*100)+' %).'})}}
+  out.sort((x,y)=>y.d-x.d);
+  return '<div class="box"><b>🔍 Zusammenhänge</b>'+(out.length?out.slice(0,3).map(o=>'<p class="s" style="margin:8px 0 0;font-size:.9rem">'+esc(o.t)+'</p>').join(''):'<p class="s" style="margin:6px 0 0">Noch keine Muster. Trage ein paar Wochen lang mehrere Ziele ein, dann findet die App Zusammenhänge.</p>')+'</div>';
+}
+let rtOpen=false;
+function routineBox(){
+  if(!(S.rt||[]).length)return '';const t=today();
+  return '<div class="box"><b>🔁 Routinen heute</b>'+S.rt.map(r=>{const gs=r.ids.map(id=>S.goals.find(g=>g.id===id)).filter(Boolean),d=gs.filter(g=>g.days[t]==='g').length;return '<div class="fr"><div class="nm"><b>'+esc(r.n)+'</b><div class="s">'+gs.map(g=>(g.days[t]==='g'?'✅ ':'⬜ ')+esc(g.name)).join(' · ')+'</div></div><b>'+d+'/'+gs.length+'</b></div>'}).join('')+'</div>';
+}
+function routineEditor(){
+  let h='<div class="box"><b>🔁 Routinen</b><p class="s" style="margin:6px 0 8px">Bündle Ziele, zum Beispiel eine Morgenroutine. Schaffst du heute alle mit ✅, gibt es 5 ⭐ Bonus.</p>';
+  (S.rt||[]).forEach((r,i)=>{h+='<div class="fr"><div class="nm">'+esc(r.n)+'<div class="s">'+r.ids.map(id=>{const g=S.goals.find(x=>x.id===id);return g?esc(g.name):''}).filter(Boolean).join(', ')+'</div></div><button data-rtd="'+i+'" aria-label="Entfernen">✕</button></div>'});
+  if(!rtOpen)return h+'<button id="rto">+ Neue Routine</button></div>';
+  if(S.goals.length<2)return h+'<p class="s">Lege zuerst mindestens 2 Ziele an.</p><button id="rtx">Schließen</button></div>';
+  return h+'<input id="rtn" maxlength="30" placeholder="Name, z. B. Morgenroutine">'+S.goals.map(g=>'<label class="fr"><input type="checkbox" data-rg="'+g.id+'" style="width:auto"> <span class="nm">'+esc(g.name)+'</span></label>').join('')+'<div class="row" style="margin-top:8px"><button id="rts">Speichern</button><button id="rtx">Abbrechen</button></div></div>';
+}
+function chkRoutines(){S.rtD=S.rtD||{};const t=today();(S.rt||[]).forEach(r=>{const gs=r.ids.map(id=>S.goals.find(g=>g.id===id)).filter(Boolean);if(gs.length>=2&&gs.every(g=>g.days[t]==='g')&&!S.rtD[r.id+t]){S.rtD[r.id+t]=1;S.stars=(S.stars||0)+5;toast('🔁 Routine „'+r.n+'“ geschafft! +5 ⭐');confetti(90);sfx('win')}})}
+function rewardBox(){
+  let h='<div class="box" style="margin:0 0 14px"><b>🎁 Echte Belohnungen</b><p class="s" style="margin:6px 0 8px">Lege fest, was du dir gönnst, wenn du ein Level oder eine Serie erreichst.</p>';
+  (S.rw||[]).forEach((r,i)=>{h+='<div class="fr"><div class="nm">'+esc(r.t)+'<div class="s">'+(r.type==='level'?'bei Level '+r.n:'bei '+r.n+' Tagen Serie')+(r.got?(r.used?' · eingelöst ✅':' · freigeschaltet 🎉'):'')+'</div></div>'+(r.got&&!r.used?'<button data-rwu="'+i+'">Eingelöst</button>':'')+'<button data-rwd="'+i+'" aria-label="Entfernen">✕</button></div>'});
+  return h+'<input id="rwt" maxlength="50" placeholder="z. B. Eis essen gehen" style="margin-top:8px"><div class="row" style="margin-top:8px"><select id="rwy" style="'+SELSTYLE+';width:auto;margin:0"><option value="level">bei Level</option><option value="streak">bei Serie (Tage)</option></select><input id="rwn" type="number" min="1" max="365" value="5" style="width:80px"><button id="rwa">Hinzufügen</button></div></div>';
+}
+function chkRewards(){(S.rw||[]).forEach(r=>{if(r.got)return;const ok=r.type==='level'?lvInfo(S.xp||0).l>=r.n:bestStreak()>=r.n;if(ok){r.got=true;toast('🎁 Belohnung freigeschaltet: '+r.t);confetti(120);sfx('level')}})}
+function logBox(){return '<div class="box"><b>💬 Schnell eintragen</b><p class="s" style="margin:6px 0 8px">Schreib einfach, was du gemacht hast, zum Beispiel „Heute Sport gemacht, 7 Stunden geschlafen“.</p><div class="row" style="margin:0"><input id="ql" placeholder="Was hast du geschafft?" maxlength="160"><button id="qlb">Eintragen</button></div></div>'}
+function parseLog(txt){
+  let day=today();if(/gestern/i.test(txt))day=addDays(today(),-1);
+  const parts=txt.split(/,|;|\bund\b|\.\s/i).map(x=>x.trim()).filter(x=>x.length>1);let n=0;const miss=[];
+  parts.forEach(p=>{
+    const low=p.toLowerCase();let best=null,bs=0;
+    S.goals.forEach(g=>{let sc=0;g.name.toLowerCase().split(/[^a-zäöüß0-9]+/).filter(w=>w.length>=3).forEach(w=>{if(low.includes(w.slice(0,Math.min(5,w.length))))sc+=2});const rx=(CATRX.find(r=>r[0]===catOf(g)[0])||[])[1];if(rx&&rx.test(low))sc+=1;if(sc>bs){bs=sc;best=g}});
+    if(!best||offDay(day)){miss.push(p);return}
+    let v='g';
+    if(/\bnicht\b|\bkein|\bnix\b|ausgelassen|verpasst|vergessen/.test(low))v='r';else if(/kaum|bisschen|teilweise|\bfast\b|\bhalb|wenig/.test(low))v='o';
+    const num=low.match(/(\d+[.,]?\d*)/);
+    if(num&&best.def){const dn=t=>{const m=String(t||'').match(/(\d+[.,]?\d*)/);return m?parseFloat(m[1].replace(',','.')):null},x=parseFloat(num[1].replace(',','.')),ng=dn(best.def.g),no=dn(best.def.o);if(ng!==null)v=x>=ng?'g':(no!==null&&x>=no)?'o':'r'}
+    best.days[day]=v;lvUp=false;gainXp(best,day);n++;
+  });
+  return{n,miss};
+}
+function petStage(){const l=lvInfo(S.xp||0).l;return l<2?0:l<5?1:l<10?2:3}
+function petMood(){
+  const y=addDays(today(),-1),t=today();let sad=false;
+  if(S.goals.length&&S.start&&y>=S.start&&!S.goals.some(g=>g.days[y]))sad=true;
+  S.goals.forEach(g=>{if(streaks(g).state==='gray')sad=true});
+  return sad?'sad':S.goals.some(g=>g.days[t]==='g')?'happy':'ok';
+}
+function petSvg(kind,stage,mood,sz){
+  const head='<svg viewBox="0 0 100 100" width="'+sz+'" height="'+sz+'" class="';
+  if(stage===0)return head+'wob"><defs><radialGradient id="eg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8dcc0"/></radialGradient></defs><ellipse cx="50" cy="94" rx="24" ry="4" fill="rgba(0,0,0,.18)"/><ellipse cx="50" cy="58" rx="27" ry="35" fill="url(#eg)"/><circle cx="40" cy="48" r="5" fill="#ffd43b"/><circle cx="60" cy="64" r="6" fill="#74c0fc"/><circle cx="46" cy="76" r="4" fill="#ff8787"/><path d="M30 40L38 36L44 42L52 34L60 42L68 36" stroke="#cbb98f" stroke-width="2" fill="none" opacity=".6"/></svg>';
+  const col={cat:'#f0a35e',dog:'#c98e63',dragon:'#69db7c',bear:'#a87b5a'}[kind]||'#f0a35e',sc=[.62,.8,1][stage-1],d=shade(col,-.3),G='url(#pg'+kind+')';
+  let s=head+'bobp"><defs><radialGradient id="pg'+kind+'" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="'+shade(col,.35)+'"/><stop offset=".6" stop-color="'+col+'"/><stop offset="1" stop-color="'+d+'"/></radialGradient></defs><ellipse cx="50" cy="94" rx="26" ry="4" fill="rgba(0,0,0,.18)"/><g transform="translate(50 94) scale('+sc+') translate(-50 -94)">';
+  if(kind==='dragon')s+='<path d="M28 66L8 50L14 80L30 80Z" fill="#40c057"/><path d="M72 66L92 50L86 80L70 80Z" fill="#40c057"/>';
+  s+='<path d="M72 80Q94 78 90 58" stroke="'+col+'" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="74" rx="24" ry="20" fill="'+G+'"/><ellipse cx="50" cy="78" rx="13" ry="12" fill="'+shade(col,.35)+'" opacity=".8"/><ellipse cx="38" cy="92" rx="8" ry="4.5" fill="'+d+'"/><ellipse cx="62" cy="92" rx="8" ry="4.5" fill="'+d+'"/>';
+  if(kind==='cat')s+='<path d="M28 34L30 10L46 24Z" fill="'+G+'"/><path d="M72 34L70 10L54 24Z" fill="'+G+'"/><path d="M32 28L33 17L41 24Z" fill="#f4a6b0"/><path d="M68 28L67 17L59 24Z" fill="#f4a6b0"/>';
+  if(kind==='dog')s+='<path d="M30 22Q12 28 14 52Q18 60 26 54Q28 42 32 30Z" fill="'+d+'"/><path d="M70 22Q88 28 86 52Q82 60 74 54Q72 42 68 30Z" fill="'+d+'"/>';
+  if(kind==='bear')s+='<circle cx="31" cy="24" r="9" fill="'+G+'"/><circle cx="69" cy="24" r="9" fill="'+G+'"/><circle cx="31" cy="24" r="4.5" fill="#f6e3c8"/><circle cx="69" cy="24" r="4.5" fill="#f6e3c8"/>';
+  if(kind==='dragon')s+='<path d="M34 24L30 6L44 20Z" fill="#f08c00"/><path d="M66 24L70 6L56 20Z" fill="#f08c00"/>';
+  s+='<circle cx="50" cy="44" r="23" fill="'+G+'"/><ellipse cx="50" cy="53" rx="10" ry="7" fill="'+shade(col,.45)+'" opacity=".85"/><ellipse cx="50" cy="49" rx="3.6" ry="2.6" fill="#2b2b2b"/>';
+  if(mood==='happy')s+='<path d="M37 41Q41 35 45 41M55 41Q59 35 63 41" stroke="#2b2b2b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M43 55Q50 63 57 55" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="35" cy="51" r="3.5" fill="#ff7b7b" opacity=".4"/><circle cx="65" cy="51" r="3.5" fill="#ff7b7b" opacity=".4"/>';
+  else if(mood==='sad')s+='<circle cx="41" cy="42" r="3.2" fill="#2b2b2b"/><circle cx="59" cy="42" r="3.2" fill="#2b2b2b"/><circle cx="42" cy="41" r=".9" fill="#fff"/><circle cx="60" cy="41" r=".9" fill="#fff"/><path d="M36 38L45 35M64 38L55 35" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/><path d="M44 58Q50 52 56 58" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M38 47Q36 52 38 54" stroke="#74c0fc" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  else s+='<circle cx="41" cy="42" r="3.2" fill="#2b2b2b"/><circle cx="59" cy="42" r="3.2" fill="#2b2b2b"/><circle cx="42" cy="41" r=".9" fill="#fff"/><circle cx="60" cy="41" r=".9" fill="#fff"/><path d="M44 56Q50 60 56 56" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  if(stage===3)s+='<path d="M40 22L42 12L46 18L50 10L54 18L58 12L60 22Z" fill="#ffd43b" stroke="#e8a800" stroke-width="1"/>';
+  return s+'</g></svg>';
+}
+const ISL=[['Palme',1],['Haus',5],['Blumen',10],['Leuchtturm',20],['Boot',35],['Windmühle',50],['Burg',80],['Regenbogen',120]];
+const greensCount=()=>Object.values(S.xpd||{}).filter(v=>v===XP.g).length;
+function islandSvg(n,sz){
+  const h=t=>n>=t;
+  let s='<svg viewBox="0 0 200 120" width="'+sz+'" style="max-width:100%;border-radius:16px;display:block"><defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5fc"/><stop offset="1" stop-color="#e0f4ff"/></linearGradient><linearGradient id="isea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient></defs><rect width="200" height="120" fill="url(#isky)"/><circle cx="168" cy="22" r="11" fill="#ffe066"/>';
+  if(h(120))s+='<path d="M20 78Q100 -10 180 78" stroke="#ff6b6b" stroke-width="3" fill="none" opacity=".75"/><path d="M26 78Q100 0 174 78" stroke="#ffd43b" stroke-width="3" fill="none" opacity=".75"/><path d="M32 78Q100 10 168 78" stroke="#69db7c" stroke-width="3" fill="none" opacity=".75"/>';
+  s+='<rect y="76" width="200" height="44" fill="url(#isea)"/><ellipse cx="100" cy="86" rx="70" ry="16" fill="#f2d59b"/><ellipse cx="100" cy="79" rx="60" ry="13" fill="#6fcf6f"/>';
+  if(h(80))s+='<rect x="118" y="44" width="30" height="30" fill="#ced4da"/><rect x="114" y="40" width="8" height="12" fill="#adb5bd"/><rect x="144" y="40" width="8" height="12" fill="#adb5bd"/><rect x="128" y="34" width="10" height="14" fill="#adb5bd"/><path d="M128 34L133 26L138 34Z" fill="#e53935"/><rect x="129" y="58" width="8" height="16" rx="4" fill="#795548"/>';
+  if(h(50))s+='<rect x="84" y="58" width="8" height="18" fill="#e9ecef"/><path d="M82 58L88 50L94 58Z" fill="#e53935"/><path d="M88 58L72 52M88 58L104 64M88 58L82 44M88 58L96 72" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>';
+  if(h(20))s+='<rect x="158" y="52" width="9" height="24" fill="#fff"/><rect x="158" y="60" width="9" height="5" fill="#e53935"/><rect x="156" y="48" width="13" height="5" fill="#495057"/><path d="M156 48L162.5 42L169 48Z" fill="#e53935"/>';
+  if(h(5))s+='<rect x="100" y="64" width="18" height="12" fill="#ffd8a8"/><path d="M97 64L109 54L121 64Z" fill="#e8590c"/><rect x="106" y="68" width="5" height="8" fill="#8d5a3b"/>';
+  if(h(1))s+='<rect x="58" y="56" width="4" height="20" fill="#8d5a3b"/><path d="M60 56Q48 52 44 60M60 56Q72 52 76 60M60 56Q56 46 50 46M60 56Q64 46 70 46" stroke="#2f9e44" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  if(h(10))s+='<circle cx="72" cy="78" r="2.4" fill="#ff6b6b"/><circle cx="78" cy="80" r="2.4" fill="#ffd43b"/><circle cx="68" cy="81" r="2.4" fill="#da77f2"/><circle cx="140" cy="82" r="2.4" fill="#ff6b6b"/><circle cx="146" cy="80" r="2.4" fill="#ffd43b"/>';
+  if(h(35))s+='<path d="M18 96L48 96L42 104L24 104Z" fill="#a0522d"/><rect x="32" y="82" width="2" height="14" fill="#6b4423"/><path d="M34 83L44 94L34 94Z" fill="#fff"/>';
+  return s+'</svg>';
+}
+function worldCard(){const n=greensCount(),P=S.pet||{},st=petStage();return '<div class="box"><div class="row" style="justify-content:space-between;margin:0"><b>🏝️ Meine Welt</b><button data-go="world">Öffnen</button></div><div style="display:flex;gap:10px;align-items:flex-end;margin-top:8px"><div style="flex:1">'+islandSvg(n,220)+'</div><div>'+petSvg(P.k||'cat',st,petMood(),78)+'</div></div></div>'}
+function worldView(){
+  const st=petStage(),mood=petMood(),n=greensCount(),P=S.pet=S.pet||{k:'',n:''};
+  let h=topBar()+'<div class="row"><button id="wbk">← Zurück</button></div><h2 class="sec">🏝️ Meine Welt</h2><div class="box" style="text-align:center"><b>Dein Begleiter</b><div style="margin:8px 0">';
+  if(st===0)h+=petSvg('',0,mood,130)+'<p class="s">Dein Ei schlüpft bei Level 2. Sammle XP!</p>';
+  else if(!P.k)h+='<p>Das Ei ist geschlüpft! Wähle dein Tier:</p><div class="row" style="justify-content:center">'+[['cat','Katze'],['dog','Hund'],['dragon','Drache'],['bear','Bär']].map(([k,l])=>'<button data-pk="'+k+'">'+l+'</button>').join('')+'</div>';
+  else h+=petSvg(P.k,st,mood,140)+'<div><input id="pn" value="'+esc(P.n||'')+'" maxlength="14" placeholder="Name deines Tieres" style="max-width:220px;text-align:center"></div><p class="s" style="margin:6px 0">'+['','Baby','Jungtier','Ausgewachsen'][st]+' · '+{happy:'glücklich 😊',ok:'zufrieden 🙂',sad:'traurig 😢'}[mood]+'</p><button id="pet">❤️ Streicheln</button>';
+  const nx=ISL.find(x=>n<x[1]);
+  return h+'</div></div><div class="box"><b>Deine Insel</b><div style="margin:8px 0">'+islandSvg(n,380)+'</div><p class="s">'+n+' ✅ gesammelt. '+(nx?'Nächstes Teil: '+nx[0]+' bei '+nx[1]+' ✅.':'Alles freigeschaltet! 🎉')+'</p></div>';
+}
+let wrapI=0;
+function wrapSlides(){
+  const y=String(new Date().getFullYear());let tot=0,g=0,o=0;
+  S.goals.forEach(x=>{for(const k in x.days)if(k.startsWith(y)){tot++;if(x.days[k]==='g')g++;else if(x.days[k]==='o')o++}});
+  let best=null;S.goals.forEach(x=>{const st=gst(x,y);if(st.p!==null&&(!best||st.p>best.p))best={n:x.name,p:st.p}});
+  const wd=wdStats(),N=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];let bi=-1;wd.forEach((x,i)=>{if(x.v!==null&&x.n>=2&&(bi<0||x.v>wd[bi].v))bi=i});
+  const li=lvInfo(S.xp||0);
+  return [
+    {bg:'linear-gradient(135deg,#6741d9,#3b5bdb)',e:'🎬',t:'Dein Jahr '+y,b:tot+' Einträge',s:'So viele Tage hast du festgehalten.'},
+    {bg:'linear-gradient(135deg,#2f9e44,#69db7c)',e:'✅',t:'Ziel erreicht',b:g+'×',s:tot?Math.round(g/tot*100)+' % deiner Einträge. Dazu '+o+'× fast erreicht.':'Noch keine Einträge.'},
+    {bg:'linear-gradient(135deg,#f76707,#ffa94d)',e:'🏆',t:'Dein stärkstes Ziel',b:best?best.n:'–',s:best?Math.round(best.p)+' % Quote':'Trage mehr Tage ein.'},
+    {bg:'linear-gradient(135deg,#e64980,#ff8787)',e:'🔥',t:'Längste Serie',b:bestStreak()+' Tage',s:'in Folge mit ✅ bei einem Ziel.'},
+    {bg:'linear-gradient(135deg,#1098ad,#66d9e8)',e:'📅',t:'Dein bester Wochentag',b:bi>=0?N[bi]:'–',s:bi>=0?Math.round(wd[bi].v*100)+' % Erfolg':'Noch zu wenig Daten.'},
+    {bg:'linear-gradient(135deg,#ae3ec9,#da77f2)',e:'⚡',t:'Level '+li.l,b:(S.xp||0)+' XP',s:(S.badges||[]).length+' von '+BG.length+' Abzeichen gesammelt.'},
+    {bg:'linear-gradient(135deg,#364fc7,#f06595)',e:'🎉',t:'Weiter so!',b:'Auf ins nächste Jahr',s:'Du hast viel geschafft.'}];
+}
+function wrapView(){
+  const sl=wrapSlides(),i=Math.min(wrapI,sl.length-1),c=sl[i];
+  return '<div class="row"><button id="wx">← Zurück</button></div><div class="wrap" style="background:'+c.bg+'"><div class="we">'+c.e+'</div><div class="wt">'+esc(c.t)+'</div><div class="wbg">'+esc(c.b)+'</div><div class="ws">'+esc(c.s)+'</div></div><div class="row" style="justify-content:center;margin-top:12px"><button id="wp"'+(i?'':' disabled')+'>←</button><span class="s">'+(i+1)+' / '+sl.length+'</span><button id="wn"'+(i<sl.length-1?'':' disabled')+'>→</button></div>';
+}
+function wrapBtn(){return '<div class="box"><div class="row" style="justify-content:space-between;margin:0"><b>🎬 Jahresrückblick</b><button data-go="wrapped">Ansehen</button></div></div>'}
+function flame(k){return '<span class="fl'+(k.state==='gray'?' gray':'')+'">🔥</span>'}
+function flameTxt(k){return (k.cur>=2||(k.state==='gray'&&k.cur>=1))?' '+flame(k)+k.cur:''}
+function dayStreak(gg){
+  const days=gg.days,ok=k=>days[k]==='g'||(days[k]==='o'&&gg&&gg.mini&&gg.mini[k]),isg=d=>ok(dk(d)),d=new Date();d.setHours(12,0,0,0);
+  let gap=0;while(!isg(d)&&gap<3){d.setDate(d.getDate()-1);gap++}
+  let cur=0;
+  if(gap<3){while(true){if(isg(d)){cur++;d.setDate(d.getDate()-1)}else{const p=new Date(d);p.setDate(p.getDate()-1);if(isg(p))d.setTime(p.getTime());else break}}}
+  let best=0,run=0,prev=null;
+  Object.keys(days).filter(ok).sort().forEach(k=>{const x=new Date(k+'T12:00:00');run=prev&&Math.round((x-prev)/864e5)<=2?run+1:1;prev=x;if(run>best)best=run});
+  return{cur,best,u:'Tage',state:gap<=1?'alive':gap===2?'gray':'dead'};
+}
+function quoteBox(){
+  const Qa=Q(),i=(S.qIdx||0)%Qa.length,open=!!S.qAt&&(ADMIN||qLeft()>0);
+  return '<div class="box q"><div class="row" style="justify-content:space-between;margin:0"><b>💬 Spruch des Tages</b>'+(open&&!ADMIN?'':'<button id="qo">'+(open?'Nächster Spruch':'Aufdecken')+'</button>')+'</div>'+(open?'<p style="margin:10px 0 0;font-size:1.05rem">'+esc(Qa[i])+'</p>'+(ADMIN?'':'<p class="s" id="qt" style="margin:8px 0 0">Neuer Spruch in '+fmt(qLeft())+'</p>'):'<p class="s" style="margin:8px 0 0">Tippe auf „Aufdecken“, um deinen Spruch für heute zu sehen.</p>')+'</div>';
+}
+function wheelBtn(){const can=wCan();return '<div class="row" style="justify-content:center"><button id="wo" class="spin">🎡 Glücksrad'+(can?' – jetzt drehen!':' · noch '+fmt(wLeft()))+'</button></div>'}
+function topBox(){
+  const L=S.goals.map(g=>({g,s:gst(g),k:streaks(g)})).filter(x=>x.s.n>0).sort((a,b)=>b.s.p-a.s.p||b.s.n-a.s.n).slice(0,3);
+  let h='<div class="box"><b>🏆 Deine Top 3</b>';
+  if(!L.length)h+='<p class="s">Trage ein paar Tage ein, dann siehst du hier, was du am besten durchziehst.</p>';
+  L.forEach((x,i)=>{h+='<div class="fr"><b>'+(i+1)+'.</b><div class="nm"><div>'+esc(x.g.name)+'</div><div class="s">'+(x.k.cur?flame(x.k)+' '+x.k.cur+' '+x.k.u+' in Folge · ':'')+'Rekord '+x.k.best+' '+x.k.u+'</div></div><b>'+pct(x.s.p)+'</b></div>'});
+  return h+'</div>';
+}
+function duelBox(){
+  const nm=p=>p.nm||(names[p.id]&&names[p.id].name)||'Spieler';
+  const duels=(S.duels||[]).map(id=>players.find(p=>p.id===id)).filter(Boolean),mine=weekPct(),mi=S.int||[];
+  let h='<div class="box"><b>⚔️ Duelle</b>';
+  if(!duels.length)h+='<p class="s">Noch kein Duell. Starte eins über die Vorschläge unten.</p>';
+  duels.forEach(p=>{const th=p.w,ok=mine>=0&&th!=null&&th>=0,lead=!ok?'noch zu wenig Daten':mine>th?'Du führst':mine<th?esc(nm(p))+' führt':'Gleichstand';
+    h+='<div class="fr">'+av({...DEF,...p.avatar},30)+'<div class="nm"><div>'+esc(nm(p))+'</div><div class="s">Letzte 7 Tage: du '+pct(mine)+' · '+pct(th)+' · '+lead+'</div></div><button data-duel="'+esc(p.id)+'">Beenden</button></div>'});
+  const sug=players.filter(p=>p.id!==uid&&p.open&&!(S.duels||[]).includes(p.id)).map(p=>({p,sh:(p.int||[]).filter(i=>mi.includes(i))})).filter(x=>x.sh.length).sort((a,b)=>b.sh.length-a.sh.length).slice(0,5);
+  h+='<p class="s" style="margin:12px 0 4px"><b>Vorschläge für dich</b></p>';
+  if(!mi.length)h+='<p class="s">Wähle im Profil deine Interessen, um Vorschläge zu bekommen.</p>';
+  else if(!sug.length)h+='<p class="s">Gerade ist niemand mit ähnlichen Zielen sichtbar.</p>';
+  sug.forEach(({p,sh})=>{h+='<div class="fr">'+av({...DEF,...p.avatar},30)+'<div class="nm"><div>'+esc(nm(p))+'</div><div class="s">Gemeinsam: '+sh.map(i=>INT[i]).join(', ')+'</div></div><button data-duel="'+esc(p.id)+'">Duell starten</button></div>'});
+  return h+'</div>';
+}
+function save(){rev++;clearTimeout(saveT);saveT=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync();acctSync()}
+function sync(){if(!db||!uid)return;const t=total();try{db.doc('players/'+uid).set({avatar:S.avatar,pct:t.p===null?-1:t.p,n:t.n,nm:S.name||'',w:weekPct(),x:(S.wxp&&S.wxp[wk(today())])||0,xk:wk(today()),open:!!S.open,int:S.int||[],t:Date.now()}).catch(()=>{})}catch(e){}}
+let AVN=0;
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16),f=k<0?0:255,q=Math.abs(k);return '#'+[n>>16,n>>8&255,n&255].map(c=>Math.round((f-c)*q+c).toString(16).padStart(2,'0')).join('')};
+function wheelIcon(sp){
+  const P=(a,r)=>{const x=a*Math.PI/180;return[(20+r*Math.sin(x)).toFixed(1),(20-r*Math.cos(x)).toFixed(1)]};
+  let s='<svg viewBox="0 0 40 40" width="40" height="40" class="'+(sp?'wspin':'')+'">';
+  for(let i=0;i<8;i++){const a=P(i*45,18),b=P((i+1)*45,18);s+='<path d="M20 20L'+a[0]+' '+a[1]+'A18 18 0 0 1 '+b[0]+' '+b[1]+'Z" fill="'+(i%2?'#ffe066':'#fff')+'" opacity=".95"/>'}
+  return s+'<circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#e8590c"/></svg>';
+}
+function newGoal(n,f,c,d){quickOpen=false;if(view==='panel')view='home';S.goals.push({id:'g'+Date.now(),name:n,freq:f,cat:c,def:d||{g:'',o:'',r:''},days:{}});sfx('add');chkBadges();toast('Ziel angelegt \u2705');save();render()}
+let quickOpen=false;
+function quickBox(){if(!quickOpen)return '<button class="cat big plus" id="qopen" style="width:100%;margin:16px 0">+<small>Neues Ziel</small></button>';return '<div class="box"><b>\u2795 Neues Ziel</b><div class="row" style="margin:10px 0 6px"><input id="qn" placeholder="z. B. 3-mal die Woche ins Gym" maxlength="60"><button id="qa">Anlegen</button><button id="qx">Abbrechen</button></div><div class="row" style="margin:0">'+TPL.slice(0,5).map((t,i)=>'<button data-qt="'+i+'" style="padding:4px 10px;font-size:.8rem">'+t[0]+'</button>').join('')+'</div></div>'}
+function quickAdd(){const t=document.getElementById('qn').value.trim();if(!t)return;const p=parseFreq(t),n=p?p.name:t;newGoal(n,p?p.f:7,guessCat(n))}
+function av(a,sz){
+  const D=[],id0='a'+(++AVN)+'_';
+  const R=(c,t)=>{const id=id0+D.length;D.push(t==='l'?'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+shade(c,.22)+'"/><stop offset="1" stop-color="'+shade(c,-.28)+'"/></linearGradient>':'<radialGradient id="'+id+'" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="'+shade(c,.4)+'"/><stop offset=".55" stop-color="'+c+'"/><stop offset="1" stop-color="'+shade(c,-.35)+'"/></radialGradient>');return 'url(#'+id+')'};
+  const b=a.base||0,an=b==1||b==2||b==5||b==6||b==7,sk=b==4?'#7ed957':b==3?'#b0b7c3':b==6?'#fdf2ff':b==7?'#69db7c':SK[a.skin],hc=HC[a.hairC],tc=TC[a.topC],pc=TC[a.pantC],sc=TC[a.shoe];
+  const SKR=R(sk,'r'),SKL=R(sk,'l'),HCR=R(hc,'r'),TCL=R(tc,'l'),PCL=R(pc,'l'),SCR=R(sc,'r'),CREAM=R(b==6?'#ffe3ee':'#f6e3c8','r'),EAR=shade(sk,-.32);
+  let s='<ellipse cx="50" cy="156" rx="28" ry="4.5" fill="rgba(0,0,0,.2)"/>';
+  if(b==2)s+='<path class="wag" d="M68 106Q95 102 90 74" stroke="'+sk+'" stroke-width="9" stroke-linecap="round" fill="none"/>';
+  if(b==1)s+='<path d="M68 108Q100 104 92 82Q88 72 95 64" stroke="'+sk+'" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M92 74Q88 72 95 64" stroke="'+EAR+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+  if(b==5)s+='<circle cx="73" cy="112" r="7" fill="'+SKR+'"/>';
+  if(b==6)s+='<path d="M68 102Q98 104 92 134" stroke="#f783ac" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M68 106Q94 110 88 130" stroke="#9775fa" stroke-width="4" stroke-linecap="round" fill="none"/>';
+  if(b==7){const W=R('#2f9e44','l');s+='<path d="M30 72L4 54L10 98L30 102Z" fill="'+W+'"/><path d="M70 72L96 54L90 98L70 102Z" fill="'+W+'"/><path d="M66 108Q98 112 92 136Q90 144 80 142" stroke="#51cf66" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M80 138L86 148L90 138Z" fill="#f08c00"/>'}
+  if(!b&&a.hair==2)s+='<rect x="25" y="24" width="50" height="58" rx="22" fill="'+HCR+'"/>';
+  if(b==6)s+='<ellipse cx="27" cy="40" rx="7" ry="19" fill="'+R('#f783ac','r')+'"/><ellipse cx="73" cy="40" rx="7" ry="19" fill="'+R('#9775fa','r')+'"/>';
+  if(a.pant==0)s+='<rect x="35" y="104" width="13" height="46" rx="5" fill="'+PCL+'"/><rect x="52" y="104" width="13" height="46" rx="5" fill="'+PCL+'"/>';
+  else{s+='<rect x="38" y="110" width="9" height="40" rx="4" fill="'+SKL+'"/><rect x="53" y="110" width="9" height="40" rx="4" fill="'+SKL+'"/>';
+    s+=a.pant==1?'<rect x="34" y="104" width="32" height="22" rx="6" fill="'+PCL+'"/>':'<path d="M33 104H67L74 134Q50 140 26 134Z" fill="'+PCL+'"/>'}
+  s+='<rect x="32" y="146" width="18" height="10" rx="5" fill="'+SCR+'"/><rect x="50" y="146" width="18" height="10" rx="5" fill="'+SCR+'"/><rect x="34" y="153" width="14" height="2" rx="1" fill="#fff" opacity=".55"/><rect x="52" y="153" width="14" height="2" rx="1" fill="#fff" opacity=".55"/>';
+  if(a.top==0)s+='<rect x="19" y="72" width="12" height="17" rx="6" fill="'+TCL+'"/><rect x="69" y="72" width="12" height="17" rx="6" fill="'+TCL+'"/><rect x="20.5" y="85" width="9" height="22" rx="4.5" fill="'+SKL+'"/><rect x="70.5" y="85" width="9" height="22" rx="4.5" fill="'+SKL+'"/>';
+  else s+='<rect x="19" y="72" width="12" height="36" rx="6" fill="'+TCL+'"/><rect x="69" y="72" width="12" height="36" rx="6" fill="'+TCL+'"/>';
+  s+='<circle cx="25" cy="109" r="5.5" fill="'+SKR+'"/><circle cx="75" cy="109" r="5.5" fill="'+SKR+'"/>';
+  if(an)s+='<circle cx="23" cy="111" r="1" fill="rgba(0,0,0,.3)"/><circle cx="27" cy="111" r="1" fill="rgba(0,0,0,.3)"/><circle cx="73" cy="111" r="1" fill="rgba(0,0,0,.3)"/><circle cx="77" cy="111" r="1" fill="rgba(0,0,0,.3)"/>';
+  if(a.top==1)s+='<ellipse cx="50" cy="72" rx="21" ry="9" fill="'+shade(tc,-.25)+'"/>';
+  s+='<rect x="29" y="68" width="42" height="42" rx="11" fill="'+TCL+'"/><ellipse cx="40" cy="79" rx="8" ry="12" fill="#fff" opacity=".14"/>';
+  if(a.top==2)s+='<line x1="50" y1="70" x2="50" y2="108" stroke="rgba(0,0,0,.35)" stroke-width="2"/><circle cx="50" cy="84" r="1.6" fill="#fff" opacity=".7"/>';
+  if(a.top==1)s+='<path d="M44 76V92M56 76V92" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
+  s+='<rect x="44" y="60" width="12" height="13" rx="4" fill="'+shade(sk,-.12)+'"/>';
+  // ---- heads
+  if(b==0){
+    s+='<circle cx="27.5" cy="44" r="4" fill="'+SKR+'"/><circle cx="72.5" cy="44" r="4" fill="'+SKR+'"/><circle cx="50" cy="42" r="23" fill="'+SKR+'"/>';
+    s+='<g class="blink"><ellipse cx="42" cy="42" rx="3.6" ry="4.2" fill="#fff"/><circle cx="42.6" cy="42.6" r="2.4" fill="#2b2b2b"/><circle cx="43.4" cy="41.6" r=".9" fill="#fff"/><ellipse cx="58" cy="42" rx="3.6" ry="4.2" fill="#fff"/><circle cx="58.6" cy="42.6" r="2.4" fill="#2b2b2b"/><circle cx="59.4" cy="41.6" r=".9" fill="#fff"/></g><circle cx="35.5" cy="50" r="4" fill="#ff7b7b" opacity=".3"/><circle cx="64.5" cy="50" r="4" fill="#ff7b7b" opacity=".3"/><path d="M43 53Q50 59 57 53" stroke="#7a2e2e" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  }else if(b==3){
+    s+='<rect x="27" y="19" width="46" height="44" rx="11" fill="'+SKL+'"/><rect x="31" y="31" width="38" height="18" rx="9" fill="#1f2937"/><g class="blink"><circle cx="43" cy="40" r="3.6" fill="#22d3ee"/><circle cx="57" cy="40" r="3.6" fill="#22d3ee"/></g><rect x="42" y="54" width="16" height="3" rx="1.5" fill="#1f2937"/><line x1="50" y1="19" x2="50" y2="7" stroke="#6b7280" stroke-width="3"/><circle cx="50" cy="6" r="4" fill="#e53935"/>';
+  }else if(b==4){
+    s+='<line x1="40" y1="21" x2="36" y2="8" stroke="'+sk+'" stroke-width="3"/><line x1="60" y1="21" x2="64" y2="8" stroke="'+sk+'" stroke-width="3"/><circle cx="36" cy="7" r="4" fill="'+SKR+'"/><circle cx="64" cy="7" r="4" fill="'+SKR+'"/><ellipse cx="50" cy="42" rx="23" ry="24" fill="'+SKR+'"/><g class="blink"><ellipse cx="41" cy="42" rx="5.5" ry="7.5" fill="#111"/><ellipse cx="59" cy="42" rx="5.5" ry="7.5" fill="#111"/><circle cx="39.5" cy="39" r="1.6" fill="#fff"/><circle cx="57.5" cy="39" r="1.6" fill="#fff"/></g><path d="M45 54Q50 58 55 54" stroke="#2b5d1e" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  }else if(b==1){ // Katze
+    s+='<path d="M28 34L31 5L48 21Z" fill="'+SKR+'"/><path d="M72 34L69 5L52 21Z" fill="'+SKR+'"/><path d="M32 27L33 13L43 22Z" fill="#f4a6b0"/><path d="M68 27L67 13L57 22Z" fill="#f4a6b0"/><ellipse cx="50" cy="44" rx="24" ry="21" fill="'+SKR+'"/>';
+    s+='<path d="M50 24V30M44 25L45 30M56 25L55 30" stroke="'+EAR+'" stroke-width="2" stroke-linecap="round" opacity=".6"/><g class="blink"><ellipse cx="40" cy="42" rx="4.6" ry="5.2" fill="#c7f464"/><ellipse cx="60" cy="42" rx="4.6" ry="5.2" fill="#c7f464"/><ellipse cx="40" cy="42" rx="1.5" ry="4.6" fill="#111"/><ellipse cx="60" cy="42" rx="1.5" ry="4.6" fill="#111"/><circle cx="38.6" cy="39.5" r="1" fill="#fff"/><circle cx="58.6" cy="39.5" r="1" fill="#fff"/></g>';
+    s+='<ellipse cx="50" cy="52" rx="8" ry="5.5" fill="'+CREAM+'"/><path d="M47.5 48L52.5 48L50 51Z" fill="#f08aa0"/><path d="M50 51V53M50 53Q46.5 56.5 44 54M50 53Q53.5 56.5 56 54" stroke="#444" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M33 50L18 47M33 53L18 55M67 50L82 47M67 53L82 55" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".9"/><circle cx="34" cy="50" r="3.5" fill="#ff8a8a" opacity=".25"/><circle cx="66" cy="50" r="3.5" fill="#ff8a8a" opacity=".25"/>';
+  }else if(b==2){ // Hund
+    s+='<path d="M32 22Q14 28 16 56Q18 66 27 60Q31 48 34 32Z" fill="'+EAR+'"/><path d="M68 22Q86 28 84 56Q82 66 73 60Q69 48 66 32Z" fill="'+EAR+'"/><ellipse cx="50" cy="43" rx="23" ry="21" fill="'+SKR+'"/><ellipse cx="62" cy="39" rx="9" ry="10" fill="'+EAR+'" opacity=".5"/>';
+    s+='<ellipse cx="40" cy="31" rx="3.8" ry="2" fill="'+shade(sk,.4)+'" opacity=".85"/><ellipse cx="60" cy="31" rx="3.8" ry="2" fill="'+shade(sk,.4)+'" opacity=".85"/><g class="blink"><circle cx="40" cy="38" r="3.6" fill="#1e1e1e"/><circle cx="60" cy="38" r="3.6" fill="#1e1e1e"/><circle cx="41" cy="36.8" r="1.1" fill="#fff"/><circle cx="61" cy="36.8" r="1.1" fill="#fff"/></g>';
+    s+='<ellipse cx="50" cy="52" rx="13" ry="9.5" fill="'+CREAM+'"/><ellipse cx="50" cy="46.5" rx="5" ry="3.4" fill="#222"/><ellipse cx="48.5" cy="45.4" rx="1.4" ry=".8" fill="#fff" opacity=".7"/><path d="M50 50V54M50 54Q45 59 41 56M50 54Q55 59 59 56" stroke="#3a3a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M46.5 57Q50 67 53.5 57Z" fill="#f06595"/>';
+  }else if(b==5){ // Bär
+    s+='<circle cx="31" cy="24" r="9.5" fill="'+SKR+'"/><circle cx="69" cy="24" r="9.5" fill="'+SKR+'"/><circle cx="31" cy="24" r="5" fill="'+CREAM+'"/><circle cx="69" cy="24" r="5" fill="'+CREAM+'"/><circle cx="50" cy="43" r="23" fill="'+SKR+'"/>';
+    s+='<g class="blink"><circle cx="40" cy="38" r="2.8" fill="#1e1e1e"/><circle cx="60" cy="38" r="2.8" fill="#1e1e1e"/><circle cx="40.8" cy="37" r=".9" fill="#fff"/><circle cx="60.8" cy="37" r=".9" fill="#fff"/></g><ellipse cx="50" cy="51" rx="11" ry="8.5" fill="'+CREAM+'"/><ellipse cx="50" cy="47.5" rx="4.2" ry="3" fill="#2b1b17"/><path d="M50 50.5V53.5M50 53.5Q46 57 43 54.5M50 53.5Q54 57 57 54.5" stroke="#3a2a24" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="35" cy="49" r="3.5" fill="#ff8a8a" opacity=".3"/><circle cx="65" cy="49" r="3.5" fill="#ff8a8a" opacity=".3"/>';
+  }else if(b==6){ // Einhorn
+    s+='<path d="M32 26L29 10L43 20Z" fill="#fff"/><path d="M68 26L71 10L57 20Z" fill="#fff"/><ellipse cx="50" cy="43" rx="21" ry="23" fill="'+SKR+'"/><path d="M50 -1L44 24L56 24Z" fill="'+R('#f5c518','l')+'" stroke="#c9a000" stroke-width="1"/><path d="M47 14L53 11M46 19L54 16" stroke="#c9a000" stroke-width="1.2"/>';
+    s+='<g class="blink"><ellipse cx="41" cy="41" rx="3.6" ry="4.4" fill="#4c3b8f"/><ellipse cx="59" cy="41" rx="3.6" ry="4.4" fill="#4c3b8f"/><circle cx="42" cy="39.6" r="1.2" fill="#fff"/><circle cx="60" cy="39.6" r="1.2" fill="#fff"/><path d="M36 37Q33 35 31.5 36M64 37Q67 35 68.5 36" stroke="#4c3b8f" stroke-width="1.3" fill="none" stroke-linecap="round"/></g><ellipse cx="50" cy="55" rx="10" ry="7" fill="'+CREAM+'"/><circle cx="46.5" cy="54" r="1.3" fill="#d9779a"/><circle cx="53.5" cy="54" r="1.3" fill="#d9779a"/><path d="M46 59Q50 62 54 59" stroke="#b8567a" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="34" cy="50" r="3.5" fill="#ff8ab0" opacity=".35"/><circle cx="66" cy="50" r="3.5" fill="#ff8ab0" opacity=".35"/>';
+  }else if(b==7){ // Drache
+    s+='<path d="M34 24L29 4L45 19Z" fill="#f08c00"/><path d="M66 24L71 4L55 19Z" fill="#f08c00"/><path d="M46 20L50 8L54 20Z" fill="#f08c00"/><ellipse cx="50" cy="43" rx="23" ry="22" fill="'+SKR+'"/>';
+    s+='<g class="blink"><ellipse cx="40" cy="38" rx="4.4" ry="4.8" fill="#ffd43b"/><ellipse cx="60" cy="38" rx="4.4" ry="4.8" fill="#ffd43b"/><ellipse cx="40" cy="38" rx="1.3" ry="3.8" fill="#222"/><ellipse cx="60" cy="38" rx="1.3" ry="3.8" fill="#222"/></g><path d="M34 31Q40 28 45 32M66 31Q60 28 55 32" stroke="#2f9e44" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="54" rx="13" ry="8.5" fill="'+R('#b2f2bb','r')+'"/><circle cx="46" cy="52" r="1.6" fill="#2b8a3e"/><circle cx="54" cy="52" r="1.6" fill="#2b8a3e"/><path d="M42 58Q50 63 58 58" stroke="#2b8a3e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44 58L45.5 62L47 58.4Z M53 58.4L54.5 62L56 58Z" fill="#fff"/>';
+  }
+  if(!b&&(a.hair==1||a.hair==2))s+='<path d="M27 42Q26 17 50 17Q74 17 73 42Q64 29 50 29Q36 29 27 42Z" fill="'+HCR+'"/><path d="M36 22Q50 15 64 22" stroke="#fff" stroke-width="2" fill="none" opacity=".25" stroke-linecap="round"/>';
+  if(!b&&a.hair==3)s+=[[34,26],[46,19],[58,19],[68,27],[30,36],[70,36]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="'+HCR+'"/>').join('');
+  if(a.gl==1)s+='<circle cx="42" cy="42" r="7.5" fill="rgba(180,220,255,.25)" stroke="#222" stroke-width="2"/><circle cx="58" cy="42" r="7.5" fill="rgba(180,220,255,.25)" stroke="#222" stroke-width="2"/><line x1="49.5" y1="42" x2="50.5" y2="42" stroke="#222" stroke-width="2"/><path d="M38 38L41 36" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>';
+  if(a.gl==2)s+='<rect x="33" y="36" width="16" height="11" rx="4" fill="'+R('#111827','l')+'"/><rect x="51" y="36" width="16" height="11" rx="4" fill="'+R('#111827','l')+'"/><line x1="49" y1="41" x2="51" y2="41" stroke="#111" stroke-width="2"/><path d="M36 39L41 38" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>';
+  if(a.hat==1)s+='<path d="M27 34Q50 4 73 34Z" fill="'+R('#c0392b','r')+'"/><rect x="48" y="29" width="32" height="6" rx="3" fill="'+R('#a93226','l')+'"/>';
+  if(a.hat==2)s+='<rect x="34" y="1" width="32" height="28" rx="3" fill="'+R('#2a2a2a','l')+'"/><rect x="25" y="27" width="50" height="6" rx="3" fill="'+R('#2a2a2a','l')+'"/><rect x="34" y="21" width="32" height="5" fill="#c0392b"/>';
+  if(a.hat==3)s+='<path d="M27 36Q27 8 50 8Q73 8 73 36Z" fill="'+R('#2b6cb0','r')+'"/><rect x="26" y="30" width="48" height="8" rx="4" fill="'+R('#2c5282','l')+'"/><circle cx="50" cy="7" r="5.5" fill="#ebf4ff"/>';
+  if(a.hat==4)s+='<path d="M29 32L33 8L42 21L50 4L58 21L67 8L71 32Z" fill="'+R('#f5c518','l')+'" stroke="#c9a000" stroke-width="1.5"/><circle cx="50" cy="12" r="2.4" fill="#e53935"/>';
+  if(a.hat==5)s+='<path d="M29 32L50 -2L71 32Z" fill="'+R('#6741d9','r')+'"/><rect x="25" y="30" width="50" height="6" rx="3" fill="'+R('#5f3dc4','l')+'"/><circle cx="50" cy="16" r="3" fill="#ffd43b"/>';
+  return '<svg viewBox="0 -4 100 164" width="'+sz+'" height="'+Math.round(sz*1.64)+'" class="'+(sz>=100?'avb':'')+'" aria-hidden="true"><defs>'+D.join('')+'</defs>'+s+'</svg>';
+}
+function applyTheme(){const t=S.theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')}
+function topBar(){return '<div class="top"><span class="brand">🎯 Zielkalender'+(ADMIN?' 🔧':'')+'</span><span class="chip">Lv '+lvInfo(S.xp||0).l+' · ⭐ '+(ADMIN?'∞':(S.stars||0))+'</span></div>'}
+function ring(p){return '<svg viewBox="0 0 80 80" width="92" height="92"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--empty)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="var(--g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(p*2.0106).toFixed(1)+' 201.06" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">'+p+'</text></svg>'}
+function tile(k,e,t,v,sub,bg){return '<button class="tl" data-pn="'+k+'" style="background:'+bg+'"><span class="te">'+e+'</span><span class="tt">'+t+'</span><span class="tv">'+v+'</span><span class="ts">'+sub+'</span></button>'}
+function todayBox(){
+  if(!S.goals.length)return '';const k=today();
+  return '<div class="box"><b>✅ Heute abhaken</b>'+S.goals.map(g=>{const v=g.days[k];return '<div class="fr"><div class="nm">'+esc(g.name)+'</div><button data-today="'+g.id+'" aria-pressed="'+(v==='g')+'" aria-label="'+esc(g.name)+' heute erreicht" class="'+(v==='g'?'on':'')+'">'+(v==='g'?'✅':v==='o'?'🟠':v==='r'?'❌':'⬜')+'</button></div>'}).join('')+'</div>';
+}
+function startView(){
+  const t=total(),li=lvInfo(S.xp||0),c=chToday(),b=bossState(),B=BOSS[b.i],n=greensCount(),qopen=S.qAt&&(ADMIN||qLeft()>0),k=dealKey();
+  let h=topBar()+'<p class="s" style="margin:2px 0 8px">Herzlich willkommen bei Mein Zielkalender</p>';
+  h+='<button class="hdr" data-nav2="profile"><span class="hav">'+av(S.avatar,99)+'</span><span class="hmain"><b>'+esc(S.name||'Hallo')+'</b><span class="s">Level '+li.l+' \u00b7 '+li.x+' / '+li.need+' XP</span><span class="bar" style="height:9px"><i style="width:'+Math.round(li.x/li.need*100)+'%;background:linear-gradient(90deg,#ffd43b,#ff922b)"></i></span></span></button>'+chBox()+quoteBox()+todayBox()+'<div class="tiles">';
+  h+=tile('stats','\ud83d\udcca','Gesamtquote',pct(t.p),t.n+' Tage eingetragen','linear-gradient(135deg,#2f9e44,#69db7c)');
+  h+=tile('kcal','\ud83c\udf4e','Kalorien',kcFmt(kcSum(today()).k),S.kcal.goal.kcal?'von '+kcFmt(S.kcal.goal.kcal)+' kcal':'Tagesziel festlegen','linear-gradient(135deg,#a61e4d,#f06595)');
+  h+=tile('boss',B[1],'Wochen-Boss',b.won?'besiegt':b.hp+' HP',B[0],'linear-gradient(135deg,#e03131,#ff8787)');
+  h+=tile('rt','\ud83d\udd01','Routinen',(S.rt||[]).length||'+',(S.rt||[]).length?'heute im Blick':'anlegen','linear-gradient(135deg,#7048e8,#9775fa)');
+  h+=tile('log','\u270d\ufe0f','Schnell eintragen','Per Satz','z. B. \u201eSport gemacht\u201c','linear-gradient(135deg,#d6336c,#f783ac)');
+  h+=tile('new','\u2795','Neues Ziel','+','Vorlagen nutzen','linear-gradient(135deg,#364fc7,#748ffc)');
+  h+=tile('tips','\ud83d\udca1','Tipps & Muster',coach().e,coach().n,'linear-gradient(135deg,#e8590c,#ffa94d)');
+  h+=tile('life','\ud83d\udd78\ufe0f','Lebensrad','Balance','deine Kategorien','linear-gradient(135deg,#087f5b,#38d9a9)');
+  h+=tile('review','\ud83d\udcc5','R\u00fcckblick','Woche','& Jahresr\u00fcckblick','linear-gradient(135deg,#5f3dc4,#b197fc)');
+  h+=tile('top','\ud83c\udfc6','Top 3','ansehen','beste Ziele','linear-gradient(135deg,#c2255c,#ff6b9d)');
+  if(k&&!ADMIN)h+=tile('deal','\ud83d\udecd\ufe0f','Angebot','\u221230 %','nur heute','linear-gradient(135deg,#2b8a3e,#8ce99a)');
+  return h+'</div><button data-pn="world" style="display:flex;align-items:center;gap:12px;width:100%;margin:14px 0;padding:16px;border:0;border-radius:20px;color:#fff;text-align:left;background:linear-gradient(135deg,#0c8599,#3bc9db)"><span style="font-size:1.8rem">\ud83c\udfdd\ufe0f</span><span style="flex:1"><b>Meine Welt</b><br>Insel & Begleiter</span><b>'+n+' \u2705</b></button>';
+}
+let kcDay='',kcEdit='',kcRange=7,kcDraft={},kcGoalOpen=false,kcMix=[],kcImg='',kcMsgV='',kcVSeq=0;
+const kcTotal=l=>l.reduce((a,e)=>{KF.forEach(([x])=>a[x]+=e[x]);return a},{k:0,p:0,c:0,f:0});
+const KF=[['k','kcal','kcal'],['p','Protein','g'],['c','Kohlenhydrate','g'],['f','Fett','g']];
+const kcKey=()=>kcDay||today();
+const kcSum=k=>(S.kcal.days[k]||[]).reduce((a,e)=>{KF.forEach(([x])=>a[x]+=e[x]);return a},{k:0,p:0,c:0,f:0});
+const kcFmt=v=>Math.round(v).toLocaleString('de-DE');
+const kcVal=id=>esc(kcDraft[id]??'');
+function kcBar(label,v,goal,unit){
+  const q=goal?Math.round(v/goal*100):0;
+  return '<div style="margin-top:10px"><div class="row" style="justify-content:space-between;margin:0"><span>'+label+'</span><span class="s">'+kcFmt(v)+(goal?' / '+kcFmt(goal):'')+' '+unit+(goal?' · '+q+' %':'')+'</span></div>'+(goal?'<div class="bar"><i style="width:'+Math.min(100,q)+'%'+(q>110?';background:var(--r)':'')+'"></i></div>':'')+'</div>';
+}
+function kcSuggest(v){const goal=S.kcal.goal.kcal,d=Math.abs(v-goal)/goal;return d<=.1?'g':d<=.2?'o':'r'}
+function kcLink(k,v){
+  const gs=S.goals.filter(g=>catOf(g)[0]==='food');
+  if(!gs.length||!S.kcal.goal.kcal||!v||k>today())return '';
+  const st=kcSuggest(v),ic={g:'✅',o:'🟠',r:'❌'};
+  return '<div class="box"><b>🥗 Vorschlag für Ernährungsziele</b><p class="s">Bis 10 % Abweichung vom Tagesziel: erreicht, bis 20 %: fast erreicht.</p>'+gs.map(g=>'<div class="fr"><div class="nm">'+esc(g.name)+'<div class="s">'+(g.days[k]?'eingetragen: '+ic[g.days[k]]:'noch offen')+'</div></div>'+(g.days[k]===st?'':'<button data-kclink="'+g.id+'">'+ic[st]+' übernehmen</button>')+'</div>').join('')+'</div>';
+}
+function kcHistory(){
+  const goal=S.kcal.goal.kcal,weekly=kcRange>7,cols=[];
+  for(let i=(weekly?4:7)-1;i>=0;i--){
+    if(weekly){const mon=addDays(wk(today()),-7*i),v=[0,1,2,3,4,5,6].map(d=>kcSum(addDays(mon,d)).k).filter(x=>x);cols.push({l:'ab '+mon.slice(8)+'.'+mon.slice(5,7)+'.',v:v.length?v.reduce((a,b)=>a+b)/v.length:0})}
+    else{const k=addDays(today(),-i);cols.push({l:k.slice(8)+'.'+k.slice(5,7)+'.',v:kcSum(k).k})}
+  }
+  const max=Math.max(goal,1,...cols.map(c=>c.v));
+  return '<div class="box"><b>📈 Verlauf</b><div class="row" style="margin:8px 0">'+[[7,'7 Tage'],[28,'4 Wochen']].map(([n,l])=>'<button data-kcr="'+n+'" class="'+(kcRange===n?'on':'')+'">'+l+'</button>').join('')+'</div><div class="bars">'+cols.map(c=>'<div class="bc"><span>'+(c.v?kcFmt(c.v):'–')+'</span><div class="bv" style="height:'+Math.round(c.v/max*72)+'px;background:'+(goal&&c.v>goal*1.1?'var(--r)':'var(--g)')+'"></div><span>'+c.l+'</span></div>').join('')+'</div>'+(weekly?'<p class="s">Durchschnitt je Tag mit Einträgen.</p>':'')+'</div>';
+}
+/* Lebensmittel-Suche: Name|kcal|Protein|Kohlenhydrate|Fett je 100 g/ml (Richtwerte) */
+const KC_BASE=('Apfel|52|0.3|14|0.2;Banane|89|1.1|23|0.3;Birne|57|0.4|15|0.1;Orange|47|0.9|12|0.1;Erdbeeren|32|0.7|7.7|0.3;Weintrauben|69|0.7|18|0.2;Wassermelone|30|0.6|8|0.2;Kiwi|61|1.1|15|0.5;'
++'Tomate|18|0.9|3.9|0.2;Gurke|15|0.7|3.6|0.1;Paprika rot|31|1|6|0.3;Karotte|41|0.9|10|0.2;Brokkoli|34|2.8|7|0.4;Zwiebel|40|1.1|9|0.1;Kopfsalat|15|1.4|2.9|0.2;Zucchini|17|1.2|3.1|0.3;Champignons|22|3.1|3.3|0.3;'
++'Vollmilch 3,5 %|64|3.3|4.8|3.5;Milch 1,5 %|47|3.4|4.9|1.5;Haferdrink|46|1|6.7|1.5;Naturjoghurt 3,5 %|63|3.5|4.7|3.5;Magerquark|67|12|4|0.2;Skyr|63|11|4|0.2;Gouda|356|25|2.2|27;Emmentaler|380|29|0|29;Mozzarella|250|18|1.5|19;Feta|264|14|4|21;Frischkäse|250|6|4|23;Butter|741|0.7|0.6|82;Ei|143|12.6|0.7|9.5;'
++'Hähnchenbrust|110|23|0|1.5;Putenbrust|107|24|0|1;Rinderhackfleisch|230|19|0|17;Hackfleisch gemischt|260|18|0|21;Schweineschnitzel (roh)|110|22|0|2;Kochschinken|110|20|1|3;Rohschinken|230|27|0.5|13;Schwarzwälder Schinken|260|27|1|17;Serranoschinken|240|31|0.5|13;Putenschinken|105|20|1|2;Salami|380|21|1|32;Leberwurst|320|14|2|29;Bratwurst|290|13|1|26;Wiener Würstchen|270|13|1|24;Lachs|200|20|0|13;Thunfisch in Wasser|110|25|0|1;'
++'Roggenmischbrot|220|7|43|1.3;Vollkornbrot|210|7|38|2;Toastbrot|265|8|49|3.5;Brötchen|270|9|53|2;Haferflocken|370|13.5|59|7;Müsli|360|10|60|7;Reis gekocht|130|2.7|28|0.3;Nudeln gekocht|150|5.5|30|0.9;Kartoffeln gekocht|75|2|16|0.1;Pommes frites|290|3.5|37|14;Linsen gekocht|116|9|20|0.4;Olivenöl|884|0|0|100;Nüsse gemischt|610|20|12|53;Vollmilchschokolade|535|7|58|30;Zucker|400|0|100|0;Honig|305|0.3|76|0;'
++'Wasser|0|0|0|0;Kaffee schwarz|2|0.1|0|0;Cola|42|0|10.6|0;Apfelsaft|46|0.1|11|0.1;Orangensaft|45|0.7|10|0.2;Apfelschorle|24|0|5.8|0;Bier|43|0.5|3.6|0;Wein|83|0.1|2.6|0').split(';').map(r=>{const [n,k,p,c,f]=r.split('|');return{n,k:+k,p:+p,c:+c,f:+f}});
+let kcQ='',kcSel=null,kcNet=[],kcMsg='',kcT=0,kcSeq=0,kcAbort=null,kcShown=[];
+const kcNorm=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+function kcResults(){
+  const q=kcNorm(kcQ.trim());if(q.length<2){kcShown=[];return ''}
+  const hit=x=>kcNorm(x.n).includes(q);
+  kcShown=[...S.kcal.custom.filter(hit).map(x=>({...x,own:1})),...KC_BASE.filter(hit)].slice(0,8).concat(kcNet);
+  return kcShown.map((x,i)=>'<div class="fr"><button data-kcpick="'+i+'" style="flex:1;text-align:left">'+(x.own?'⭐ ':x.net?'🌐 ':'')+esc(x.n)+(x.b?' <span class="s">'+esc(x.b)+'</span>':'')+'<div class="s">'+kcFmt(x.k)+' kcal / 100 g/ml</div></button>'+(x.own?'<button data-kcxc="'+x.id+'" aria-label="'+esc(x.n)+' löschen">×</button>':'')+'</div>').join('')
+    +(kcMsg?'<p class="s">'+kcMsg+'</p>':'')+(!kcShown.length&&!kcMsg?'<p class="s">Kein Treffer. Trag die Werte unten selbst ein.</p>':'');
+}
+function kcPaint(){const e=document.getElementById('kcres');if(e)e.innerHTML=kcResults()}
+function kcStop(){clearTimeout(kcT);kcSeq++;if(kcAbort)kcAbort.abort()}
+function kcSearch(v){
+  kcQ=v;kcStop();kcNet=[];kcMsg='';
+  const q=v.trim();
+  if(q.length>=3){
+    if(navigator.onLine===false)kcMsg='Offline: nur lokale Treffer.';
+    else{kcMsg='Suche online …';kcT=setTimeout(()=>kcOnline(q,kcSeq),400)}
+  }
+  kcPaint();
+}
+async function kcOnline(q,seq){
+  const ac=kcAbort=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+  let hits=[],msg='';
+  try{
+    const r=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=10&fields=product_name,product_name_de,brands,nutriments&search_terms='+encodeURIComponent(q),{signal:ac.signal});
+    if(!r.ok)throw 0;
+    hits=((await r.json()).products||[]).map(p=>{const m=p.nutriments||{};return{n:String(p.product_name_de||p.product_name||''),b:String(p.brands||'').split(',')[0],k:m['energy-kcal_100g'],p:kcNum(m.proteins_100g),c:kcNum(m.carbohydrates_100g),f:kcNum(m.fat_100g),net:1}})
+      .filter(x=>x.n&&x.k!==undefined&&x.k!=='').map(x=>({...x,k:kcNum(x.k)}));
+    if(!hits.length)msg='Online nichts gefunden.';
+  }catch(e){msg='Online-Suche nicht erreichbar, nur lokale Treffer.'}
+  clearTimeout(t);
+  if(seq!==kcSeq)return;
+  kcNet=hits;kcMsg=msg;kcPaint();
+}
+function kcSet(id,v){kcDraft[id]=v;const e=document.getElementById(id);if(e)e.value=v}
+function kcCalc(){
+  if(!kcSel)return;
+  const m=kcNum(kcDraft.kcm);
+  KF.forEach(([x])=>kcSet('kc'+x,m?String(Math.round(kcSel[x]*m/10)/10):''));
+  kcSet('kcn',m?kcSel.n.slice(0,48)+' ('+m+' g/ml)':kcSel.n.slice(0,60));
+}
+function kcOwn(){
+  const x=kcRead();if(!x)return;
+  const m=kcNum(kcDraft.kcm);
+  const o=kcSel?{...kcSel,n:kcSel.n}:{...x};
+  if(!kcSel&&m)KF.forEach(([f])=>o[f]=x[f]*100/m);
+  if(S.kcal.custom.some(c=>c.n===o.n.slice(0,60)))return toast('Schon gespeichert');
+  S.kcal.custom.push(kcItem({...o,id:kcId()}));save();kcPaint();toast('Eigenes Lebensmittel gespeichert (je 100 g/ml)');
+}
+function kcalView(){
+  const k=kcKey(),K=S.kcal,sum=kcSum(k),list=K.days[k]||[];
+  const inp=(id,label,type)=>'<label class="s" style="flex:1 1 110px">'+label+'<input id="'+id+'" data-kcin value="'+kcVal(id)+'"'+(type?' inputmode="decimal"':' maxlength="60"')+'></label>';
+  let h='<div class="row"><button data-kcd="-1" aria-label="Vorheriger Tag">‹</button><input type="date" id="kcdate" aria-label="Tag" value="'+k+'" style="width:auto;flex:1"><button data-kcd="1" aria-label="Nächster Tag">›</button></div>';
+  h+='<div class="box"><b>Tagesfortschritt</b>'+KF.map(([x,l,u])=>kcBar(x==='k'?'Kalorien':l,sum[x],x==='k'?K.goal.kcal:K.goal[x],u)).join('')+'<div class="row" style="margin:12px 0 0"><button id="kcgt">🎯 Tagesziel ändern</button></div>';
+  if(kcGoalOpen||!K.goal.kcal)h+='<div class="row" style="margin:10px 0 0">'+KF.map(([x,l,u])=>inp('kcg'+x,(x==='k'?'Kalorien (kcal)':l+' (g, optional)'),1)).join('')+'<button id="kcgs">Ziel speichern</button></div>';
+  h+='</div><div class="box"><b>'+(kcEdit?'Eintrag bearbeiten':'Mahlzeit hinzufügen')+'</b><div class="row" style="margin:8px 0 0"><label class="s" style="flex:1">📷 Foto aufnehmen (Werte unten prüfen)<input type="file" id="kcfile" accept="image/*" capture="environment"></label><label class="s" style="flex:1">🖼️ Aus Galerie wählen<input type="file" id="kcgal" accept="image/*"></label></div><p class="s" id="kcvs" role="status">'+esc(kcMsgV)+'</p>'+(kcImg?'<img src="'+kcImg+'" alt="Foto der Mahlzeit" style="display:block;max-width:100%;max-height:220px;border-radius:14px;margin-top:8px"><button id="kcimgx">Foto entfernen</button>':'')+'<div class="row" style="margin:8px 0"><label class="s" style="flex:2 1 180px">Lebensmittel suchen<input id="kcq" type="search" autocomplete="off" value="'+esc(kcQ)+'"></label>'+inp('kcm','Menge (g/ml)',1)+'</div><div id="kcres">'+kcResults()+'</div><div class="row" style="margin:8px 0">'+inp('kcn','Bezeichnung')+KF.map(([x,l,u])=>inp('kc'+x,l+' ('+u+')',1)).join('')+'</div><div class="row" style="margin:0"><button id="kcadd">'+(kcEdit?'Änderung speichern':'Hinzufügen')+'</button><button id="kctpl">Als Vorlage speichern</button><button id="kcown">Als eigenes Lebensmittel</button>'+(kcEdit?'<button id="kccancel">Abbrechen</button>':'')+'</div>';
+  if(K.tpl.length)h+='<p class="s">Schnell-Vorlagen (ein Tipp fügt hinzu)</p>'+K.tpl.map(t=>'<span style="display:inline-flex;margin:0 6px 6px 0"><button data-kcuse="'+t.id+'">+ '+esc(t.n)+' · '+kcFmt(t.k)+'</button><button data-kcxt="'+t.id+'" aria-label="Vorlage '+esc(t.n)+' löschen">×</button></span>').join('');
+  h+='</div>'+fbBox()+'<div class="box"><b>🍽️ Mahlzeiten-Sets</b><p class="s">Zutat oben ausfüllen, dann hier sammeln.</p><button id="kcmixadd">+ Zutat ins Set</button>';
+  if(kcMix.length)h+=kcMix.map((x,i)=>'<div class="fr"><div class="nm">'+esc(x.n)+'<div class="s">'+kcFmt(x.k)+' kcal</div></div><button data-kcmixx="'+i+'" aria-label="'+esc(x.n)+' entfernen">×</button></div>').join('')+'<div class="row" style="margin:8px 0">'+inp('kcmn','Name des Sets')+'<button id="kcmixsave">Set speichern ('+kcFmt(kcTotal(kcMix).k)+' kcal)</button></div>';
+  h+=K.meals.map(m=>'<div class="fr"><button data-kcmeal="'+m.id+'" style="flex:1;text-align:left">+ '+esc(m.n)+'<div class="s">'+kcFmt(kcTotal(m.items).k)+' kcal · '+esc(m.items.map(x=>x.n).join(', '))+'</div></button><button data-kcxm="'+m.id+'" aria-label="Set '+esc(m.n)+' löschen">×</button></div>').join('');
+  h+='</div><div class="box"><b>Einträge</b>'+(list.length?list.map(e=>'<div class="fr"><div class="nm">'+esc(e.n)+'<div class="s">'+kcFmt(e.k)+' kcal · P '+kcFmt(e.p)+' · K '+kcFmt(e.c)+' · F '+kcFmt(e.f)+'</div></div><button data-kced="'+e.id+'" aria-label="'+esc(e.n)+' bearbeiten">✏️</button><button data-kcdel="'+e.id+'" aria-label="'+esc(e.n)+' löschen">🗑️</button></div>').join(''):'<p class="s">Noch nichts eingetragen. Füge oben deine erste Mahlzeit hinzu.</p>')+'</div>';
+  return h+kcLink(k,sum.k)+kcHistory();
+}
+function kcRead(){
+  const n=(kcDraft.kcn||'').trim();
+  if(!n||!String(kcDraft.kck??'').trim()){toast('Bitte Bezeichnung und kcal angeben');return null}
+  return kcItem({n,k:kcDraft.kck,p:kcDraft.kcp,c:kcDraft.kcc,f:kcDraft.kcf});
+}
+function kcClear(){kcStop();kcEdit='';kcQ='';kcSel=null;kcNet=[];kcMsg='';kcVSeq++;kcMsgV='';if(kcImg)URL.revokeObjectURL(kcImg);kcImg='';['kcm','kcn','kck','kcp','kcc','kcf'].forEach(i=>delete kcDraft[i])}
+function kcDone(){save();render()}
+function kcPush(e){const k=kcKey();(S.kcal.days[k]=S.kcal.days[k]||[]).push({...e,id:kcId()})}
+function kcStatus(t){kcMsgV=t;const e=document.getElementById('kcvs');if(e)e.textContent=t}
+async function kcShrink(file){
+  const u=URL.createObjectURL(file);
+  try{
+    const i=new Image();i.src=u;await i.decode();
+    const q=Math.min(1,1024/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(i.naturalWidth*q));c.height=Math.max(1,Math.round(i.naturalHeight*q));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.8);
+  }finally{URL.revokeObjectURL(u)}
+}
+async function kcVision(file,n){
+  kcStatus('Foto wird analysiert …');
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);
+  try{
+    const image=await kcShrink(file);
+    const r=await fetch(VISION_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image}),signal:ac.signal});
+    if(!r.ok)throw Error('HTTP '+r.status+': '+((await r.text()).trim().slice(0,600)||'(leere Antwort)'));
+    const d=await r.json();
+    if(n!==kcVSeq)return;
+    if(!d||d.kcal==null||d.kcal===''||!isFinite(+d.kcal))throw Error('Antwort');
+    kcStop();kcSel=null;kcSet('kcm','');
+    kcSet('kcn',String(d.name||'Mahlzeit').slice(0,60));
+    [['kck',d.kcal],['kcp',d.protein],['kcc',d.carbs],['kcf',d.fat]].forEach(([id,v])=>kcSet(id,v==null?'':String(kcNum(v))));
+    kcStatus('Schätzung eingetragen. Bitte vor dem Speichern prüfen.');
+  }catch(err){
+    if(n===kcVSeq)kcStatus('Erkennung fehlgeschlagen ('+(err.name==='AbortError'?'Zeitüberschreitung':err instanceof TypeError?'keine Verbindung':String(err.message).slice(0,700))+'). Bitte Werte selbst eintragen.');
+  }finally{clearTimeout(t)}
+}
+function kcBind(){
+  on('input','[data-kcin]',(e,b)=>{kcDraft[b.id]=b.value;if(b.id==='kcm')kcCalc()});
+  on('input','#kcq',(e,b)=>kcSearch(b.value));
+  on('input','#fbt',(e,b)=>{fbText=b.value});
+  on('click','#fbs',fbSend);
+  on('click','[data-kcpick]',(e,b)=>{const x=kcShown[+b.dataset.kcpick];if(!x)return;kcStop();kcSel=x;kcQ='';kcNet=[];kcMsg='';kcSet('kcq','');kcPaint();if(!kcNum(kcDraft.kcm))kcSet('kcm','100');kcCalc()});
+  on('click','#kcown',kcOwn);
+  on('click','[data-kcxc]',(e,b)=>{const snap=JSON.stringify(S);S.kcal.custom=S.kcal.custom.filter(x=>x.id!==b.dataset.kcxc);save();kcPaint();offerUndo('Lebensmittel gelöscht',snap)});
+  on('change','#kcdate',(e,b)=>{kcDay=b.value;kcClear();render()});
+  on('click','[data-kcd]',(e,b)=>{kcDay=addDays(kcKey(),+b.dataset.kcd);kcClear();render()});
+  on('click','[data-kcr]',(e,b)=>{kcRange=+b.dataset.kcr;render()});
+  on('click','#kcgt',()=>{kcGoalOpen=!kcGoalOpen;KF.forEach(([x])=>{const v=S.kcal.goal[x==='k'?'kcal':x];kcDraft['kcg'+x]=v?String(v):''});render()});
+  on('click','#kcgs',()=>{const G0=S.kcal.goal;KF.forEach(([x])=>{const t=x==='k'?'kcal':x,v=kcDraft['kcg'+x];if(v!==undefined)G0[t]=kcNum(v)});kcGoalOpen=false;kcDone();toast('Tagesziel gespeichert')});
+  on('click','#kcadd',()=>{const x=kcRead();if(!x)return;const l=S.kcal.days[kcKey()]||[],i=l.findIndex(e=>e.id===kcEdit);if(i>=0)l[i]={...x,id:kcEdit};else kcPush(x);kcClear();kcDone()});
+  on('click','#kctpl',()=>{const x=kcRead();if(!x)return;S.kcal.tpl.push(x);kcDone();toast('Vorlage gespeichert')});
+  on('change','#kcfile,#kcgal',(e,b)=>{const f=b.files[0];if(!f)return;if(kcImg)URL.revokeObjectURL(kcImg);kcImg=URL.createObjectURL(f);const n=++kcVSeq;kcMsgV='';render();kcVision(f,n)});
+  on('cancel','#kcfile',()=>kcStatus('Kein Foto erhalten. Falls der Kamerazugriff verweigert wurde: „Aus Galerie wählen“ nutzen oder die Kamera in den Einstellungen erlauben.'));
+  on('click','#kcimgx',()=>{kcVSeq++;kcMsgV='';URL.revokeObjectURL(kcImg);kcImg='';render()});
+  on('click','#kcmixadd',()=>{const x=kcRead();if(!x)return;kcMix.push(x);kcClear();render()});
+  on('click','[data-kcmixx]',(e,b)=>{kcMix.splice(+b.dataset.kcmixx,1);render()});
+  on('click','#kcmixsave',()=>{const n=(kcDraft.kcmn||'').trim();if(!n)return toast('Bitte dem Set einen Namen geben');S.kcal.meals.push({id:kcId(),n:n.slice(0,60),items:kcMix});kcMix=[];delete kcDraft.kcmn;kcDone();toast('Set gespeichert')});
+  on('click','[data-kcmeal]',(e,b)=>{const m=S.kcal.meals.find(x=>x.id===b.dataset.kcmeal);if(m){kcPush({n:m.n,...kcTotal(m.items)});kcDone();toast('Eingetragen')}});
+  on('click','#kccancel',()=>{kcClear();render()});
+  on('click','[data-kcuse]',(e,b)=>{const t=S.kcal.tpl.find(x=>x.id===b.dataset.kcuse);if(t){kcPush(t);kcDone()}});
+  on('click','[data-kced]',(e,b)=>{const x=(S.kcal.days[kcKey()]||[]).find(v=>v.id===b.dataset.kced);if(!x)return;kcClear();kcEdit=x.id;kcDraft.kcn=x.n;KF.forEach(([f])=>kcDraft['kc'+f]=String(x[f]));render();$('#kcn').focus()});
+  const drop=(label,fn)=>{const snap=JSON.stringify(S);fn();kcClear();kcDone();offerUndo(label,snap)};
+  on('click','[data-kcdel]',(e,b)=>drop('Eintrag gelöscht',()=>{const k=kcKey(),l=(S.kcal.days[k]||[]).filter(x=>x.id!==b.dataset.kcdel);if(l.length)S.kcal.days[k]=l;else delete S.kcal.days[k]}));
+  on('click','[data-kcxt]',(e,b)=>drop('Vorlage gelöscht',()=>{S.kcal.tpl=S.kcal.tpl.filter(x=>x.id!==b.dataset.kcxt)}));
+  on('click','[data-kcxm]',(e,b)=>drop('Set gelöscht',()=>{S.kcal.meals=S.kcal.meals.filter(x=>x.id!==b.dataset.kcxm)}));
+  on('click','[data-kclink]',(e,b)=>{const g=S.goals.find(x=>x.id===b.dataset.kclink),k=kcKey();if(g)changeDays('Ernährungsziel eingetragen',()=>setDay(g,k,kcSuggest(kcSum(k).k)))});
+}
+const MODALS=['ob','pin','wh','ad'];
+function modalInit(){
+  MODALS.forEach(id=>{const m=document.getElementById(id);let open=false,back=null;
+    new MutationObserver(()=>{const v=m.style.display==='flex';if(v===open)return;open=v;
+      if(v){back=document.activeElement;setTimeout(()=>m.querySelector('input,textarea,button:not([disabled])')?.focus(),0)}else back?.focus?.()}).observe(m,{attributes:true,attributeFilter:['style']})});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    const id=[...MODALS].reverse().find(i=>document.getElementById(i).style.display==='flex');if(!id)return;
+    const m=document.getElementById(id);e.preventDefault();
+    if(id==='ad')document.getElementById('adx').click();
+    else if(id==='wh'){if(!spinning)document.getElementById('wcl')?.click()}
+    else{m.style.display='none';m.innerHTML=''}
+  });
+}
+let panelKey='';
+function panelView(){
+  const P={stats:()=>statsBox()+lifeBox(),ch:chBox,boss:bossBox,quote:quoteBox,rt:()=>routineBox()||'<div class="box"><b>\ud83d\udd01 Routinen</b><p class="s" style="margin:6px 0 0">Noch keine Routine. Lege eine im Tab \u201eZiele\u201c an.</p></div>',log:logBox,new:()=>{quickOpen=true;return quickBox()},tips:()=>tipsBox()+insightBox(),life:lifeBox,review:()=>reviewBox()+wrapBtn(),top:topBox,deal:dealBox,kcal:kcalView};
+  const T={stats:'Statistik',ch:'Challenges',boss:'Wochen-Boss',quote:'Spruch des Tages',rt:'Routinen',log:'Schnell eintragen',new:'Neues Ziel',tips:'Tipps & Muster',life:'Lebensrad',review:'R\u00fcckblick',top:'Top 3',deal:'Angebot des Tages',kcal:'Kalorien'};
+  return topBar()+'<div class="row"><button id="pbk">\u2190 Zur\u00fcck</button></div><h2 class="sec">'+(T[panelKey]||'')+'</h2>'+((P[panelKey]||(()=>''))());
+}
+function ring2(p,c,sz){const r=34,C=2*Math.PI*r,v=p==null?0:p;return '<svg viewBox="0 0 90 90" width="'+sz+'" height="'+sz+'"><circle cx="45" cy="45" r="'+r+'" fill="none" stroke="var(--empty)" stroke-width="9"/><circle cx="45" cy="45" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*v/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 45 45)"/><text x="45" y="51" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor">'+(p==null?'\u2013':p)+'</text></svg>'}
+
+function goalsView(){
+  let h=topBar()+'<h2 class="sec">🎯 Meine Ziele</h2><div class="ggrid">';
+  const used=CATS.filter(c=>S.goals.some(g=>catOf(g)[0]===c[0]));
+  if(used.length>1)h+='</div><div class="chips"><button data-cf="all" class="'+(catFilter==='all'?'on':'')+'">Alle</button>'+used.map(c=>'<button data-cf="'+c[0]+'" class="'+(catFilter===c[0]?'on':'')+'">'+c[2]+'</button>').join('')+'</div><div class="ggrid">';
+  S.goals.filter(g=>catFilter==='all'||catOf(g)[0]===catFilter).forEach(g=>{const s=gst(g),c=catOf(g),k=streaks(g);
+    h+='<button class="gt" style="--gc:'+c[3]+'" data-open="'+g.id+'"><span class="gcat">'+c[2]+'</span>'+((k.cur>=2||(k.state==='gray'&&k.cur>=1))?'<span class="gfl">'+flame(k)+k.cur+'</span>':'')+ring2(s.p,c[3],88)+'<span class="gn">'+esc(g.name)+'</span><span class="gm">'+(g.freq<7?wprog(g).replace('Diese Woche ','Woche '):'\u2705 '+s.c.g+' \u00b7 \ud83d\udfe0 '+s.c.o+' \u00b7 \u274c '+s.c.r)+'</span></button>'});
+  if(adding)h+='<div class="cat big fullw"><div class="s" style="margin-bottom:6px">Vorlage wählen (optional)</div><div class="row" style="margin-bottom:6px">'+TPL.map((t,i)=>'<button data-tpl="'+i+'" style="padding:4px 10px;font-size:.8rem">'+t[0]+'</button>').join('')+'</div><input id="ni" placeholder="z. B. 3-mal die Woche ins Gym" maxlength="60"><select id="nf" style="width:100%;margin-top:8px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit">'+[7,6,5,4,3,2,1].map(n=>'<option value="'+n+'">'+(n==7?'Jeden Tag':n+'× pro Woche')+'</option>').join('')+'</select><select id="nc" style="'+SELSTYLE+'"><option value="auto">Kategorie: automatisch</option>'+CATS.map(c=>'<option value="'+c[0]+'">'+c[2]+'</option>').join('')+'</select><div class="s" style="margin-top:6px">Du kannst die Häufigkeit auch in den Namen schreiben, die App versteht das.</div><div class="s" style="margin-top:10px">Optional: Was bedeutet was?</div><input id="d1" maxlength="60" placeholder="✅ Ziel erreicht, z. B. 8 Stunden Schlaf" style="margin-top:4px"><input id="d2" maxlength="60" placeholder="🟠 Ziel fast erreicht, z. B. 7 Stunden" style="margin-top:6px"><input id="d3" maxlength="60" placeholder="❌ Ziel nicht erreicht, z. B. weniger" style="margin-top:6px"><div class="row" style="margin:8px 0 0"><button id="ok">Anlegen</button><button id="no">Abbrechen</button></div></div>';
+  else h+='<button class="gt plus" id="plus">+<small style="font-size:.8rem">Neues Ziel</small></button>';
+  return h+'</div>'+routineEditor()+'<p class="hint">Prozent: Grün zählt 100 %, Orange 50 %, Rot 0 %, gemittelt über alle eingetragenen Tage. Bei Zielen wie „3× pro Woche“ zählt pro Woche, wie viel vom Wochenziel du geschafft hast.</p>';
+}
+function myCode(){const t=total(),o={i:S.myId,n:S.name||'Spieler',l:lvInfo(S.xp||0).l,p:t.p===null?-1:t.p,w:weekPct(),x:(S.wxp&&S.wxp[wk(today())])||0,xk:wk(today()),tg:teamStats(),a:S.avatar};return 'ZK1:'+b64(enc.encode(JSON.stringify(o))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function shareText(){const t=total();return 'Ich nutze den Zielkalender 🎯 (Level '+lvInfo(S.xp||0).l+(t.p!==null?', Quote '+t.p+' %':'')+').\nMein Freundescode. Füge ihn in der App im Tab Freunde ein und schick mir deinen zurück:\n'+myCode()+'\nApp öffnen: '+APP_LINK}
+const addDays=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dk(d)};
+function confetti(n){
+  try{
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const c=document.getElementById('cf');if(!c)return;const w=c.width=innerWidth,h=c.height=innerHeight,x=c.getContext('2d');if(!x)return;
+    const cols=['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#da77f2','#ffa94d'];
+    const P=Array.from({length:n||90},()=>({x:w/2+(Math.random()-.5)*w*.3,y:h*.55,vx:(Math.random()-.5)*9,vy:-Math.random()*13-4,s:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*6|0]}));
+    let t=0;(function f(){x.clearRect(0,0,w,h);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<110)requestAnimationFrame(f);else x.clearRect(0,0,w,h)})();
+  }catch(e){}
+}
+const CH=[['m1','Trage heute einen Tag ein',2,p=>p.marks>=1],['g1','Erreiche heute ein Ziel mit \u2705',3,p=>p.greens>=1],['g2','Erreiche heute 2 Ziele mit \u2705',4,p=>p.greens>=2],['wh','Drehe das Gl\u00fccksrad',2,p=>p.wheel>=1],['qt','Decke den Spruch des Tages auf',1,p=>p.quote>=1],['nt','Schreibe eine Notiz',2,p=>p.note>=1],['m3','Trage heute 3 Tage ein',3,p=>p.marks>=3]];
+function chToday(){const t=today();if(!S.ch||S.ch.d!==t)S.ch={d:t,done:[],p:{marks:0,greens:0,wheel:0,quote:0,note:0}};return S.ch}
+function chPick(){const n=Math.floor(new Date(today()+'T12:00:00')/864e5),r=[];for(let i=0;r.length<3;i++){const c=CH[(n*3+i*2)%CH.length];if(!r.includes(c))r.push(c)}return r}
+function chEvent(kind){const c=chToday();c.p[kind]=(c.p[kind]||0)+1;chPick().forEach(ch=>{if(!c.done.includes(ch[0])&&ch[3](c.p)){c.done.push(ch[0]);S.stars=(S.stars||0)+ch[2];toast('\u2705 Challenge geschafft: +'+ch[2]+' \u2b50');sfx('win');confetti(60)}})}
+function chBox(){const c=chToday();let h='<div class="box"><b>\ud83c\udfaf T\u00e4gliche Challenges</b>';chPick().forEach(ch=>{const d=c.done.includes(ch[0]);h+='<div class="fr"><span>'+(d?'\u2705':'\u2b1c')+'</span><div class="nm"'+(d?' style="opacity:.6;text-decoration:line-through"':'')+'>'+ch[1]+'</div><b>+'+ch[2]+' \u2b50</b></div>'});return h+'</div>'}
+const bestStreak=()=>Math.max(0,...S.goals.map(g=>g.freq<7?0:streaks(g).best));
+const BG=[['b1','Erster Schritt','Ersten Tag eintragen',()=>(S.marks||0)>=1],['b2','Dranbleiber','25 Eintr\u00e4ge',()=>(S.marks||0)>=25],['b3','Profi','100 Eintr\u00e4ge',()=>(S.marks||0)>=100],['b4','Serie 3','3 Tage \u2705 in Folge',()=>bestStreak()>=3],['b5','Serie 7','7 Tage \u2705 in Folge',()=>bestStreak()>=7],['b6','Serie 30','30 Tage \u2705 in Folge',()=>bestStreak()>=30],['b7','Level 5','Level 5 erreichen',()=>lvInfo(S.xp||0).l>=5],['b8','Level 10','Level 10 erreichen',()=>lvInfo(S.xp||0).l>=10],['b9','Freund gefunden','Einen Freund hinzuf\u00fcgen',()=>Object.keys(S.fr||{}).length>=1],['b10','Gl\u00fcckspilz','10 Mal Gl\u00fccksrad',()=>(S.spins||0)>=10],['b11','Tagebuch','5 Notizen schreiben',()=>(S.notesN||0)>=5],['b12','Allrounder','Ziele in 3 Kategorien',()=>new Set(S.goals.map(g=>catOf(g)[0])).size>=3]];
+function chkBadges(){S.badges=S.badges||[];BG.forEach(b=>{if(!S.badges.includes(b[0])&&b[3]()){S.badges.push(b[0]);S.stars=(S.stars||0)+3;toast('\ud83c\udfc5 Abzeichen: '+b[1]+' (+3 \u2b50)');sfx('level');confetti(80)}})}
+function badgeBox(){S.badges=S.badges||[];return '<div class="box" style="margin:0 0 14px"><b>\ud83c\udfc5 Abzeichen</b> <span class="s">'+S.badges.length+'/'+BG.length+'</span><div class="bgs">'+BG.map(b=>{const u=S.badges.includes(b[0]);return '<div class="bgi'+(u?' on':'')+'"><div class="bge">'+(u?'\ud83c\udfc5':'\ud83d\udd12')+'</div><div class="bgn">'+b[1]+'</div><div class="s">'+b[2]+'</div></div>'}).join('')+'</div></div>'}
+function weekScore(g,mon){const f=g.freq||7;let pts=0,n=0;for(let i=0;i<7;i++){const v=g.days[addDays(mon,i)];if(v){n++;pts+=W[v]}}if(!n)return null;return f>=7?pts/n:Math.min(1,pts/f)}
+function allWeekScores(mon){const sc=S.goals.map(g=>weekScore(g,mon)).filter(x=>x!==null);return sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null}
+function bars(v,l,c){const [a,b]=c.split(',');return '<div class="bars">'+v.map((x,i)=>'<div class="bc"><div class="bv" style="height:'+(x===null?2:Math.max(4,Math.round(x*80)))+'px;background:'+(x===null?'var(--empty)':'linear-gradient(180deg,'+a+','+b+')')+'"></div><span>'+l[i]+'</span></div>').join('')+'</div>'}
+function wdStats(){const wd=[0,0,0,0,0,0,0],wn=[0,0,0,0,0,0,0];S.goals.forEach(g=>{for(const k in g.days){const d=(new Date(k+'T12:00:00').getDay()+6)%7;wd[d]+=W[g.days[k]]||0;wn[d]++}});return wd.map((x,i)=>({v:wn[i]?x/wn[i]:null,n:wn[i]}))}
+function statsBox(){
+  const cur=wk(today()),vals=[],labs=[];
+  for(let i=7;i>=0;i--){const v=allWeekScores(addDays(cur,-7*i));vals.push(v);labs.push(i===0?'jetzt':v===null?'\u2013':Math.round(v*100))}
+  const wd=wdStats();
+  return '<div class="box"><b>\ud83d\udcca Statistik</b><div class="s" style="margin:4px 0 8px">Quote pro Woche (letzte 8 Wochen)</div>'+bars(vals,labs,'#7ed957,#34a853')+'<div class="s" style="margin:12px 0 8px">Erfolg nach Wochentag</div>'+bars(wd.map(x=>x.v),['Mo','Di','Mi','Do','Fr','Sa','So'],'#74c0fc,#3b5bdb')+'</div>';
+}
+function goalStats(g){const cur=wk(today()),vals=[],labs=[];for(let i=7;i>=0;i--){const v=weekScore(g,addDays(cur,-7*i));vals.push(v);labs.push(i===0?'jetzt':v===null?'\u2013':Math.round(v*100))}return '<div class="box"><b>\ud83d\udcca Statistik</b><div class="s" style="margin:4px 0 8px">Quote pro Woche (letzte 8 Wochen)</div>'+bars(vals,labs,'#7ed957,#34a853')+'</div>'}
+function tipsBox(){
+  const T=[],wd=wdStats(),N=['Montags','Dienstags','Mittwochs','Donnerstags','Freitags','Samstags','Sonntags'],ok=wd.map((x,i)=>({i,v:x.v,n:x.n})).filter(x=>x.n>=3);
+  if(ok.length>=3){const lo=ok.reduce((a,b)=>b.v<a.v?b:a);if(lo.v<.75)T.push(N[lo.i]+' klappt es bei dir am seltensten ('+Math.round(lo.v*100)+' %). Plane dort etwas Leichtes.');const hi=ok.reduce((a,b)=>b.v>a.v?b:a);if(hi.v>.7&&hi.i!==lo.i)T.push(N[hi.i]+' bist du am st\u00e4rksten ('+Math.round(hi.v*100)+' %). Nutze das f\u00fcr dein schwerstes Ziel.')}
+  const y=addDays(today(),-1);if(S.goals.length&&S.start&&y>=S.start&&!S.goals.some(g=>g.days[y]))T.push('Gestern hast du nichts eingetragen. Trag es nach, dann bleibt alles sauber.');
+  S.goals.forEach(g=>{if(g.freq<7){const left=g.freq-(weeks(g)[wk(today())]||0);if(left>0)T.push('F\u00fcr \u201e'+g.name+'\u201c fehlen diese Woche noch '+Math.ceil(left)+' \u2705.')}const k=streaks(g);if(k.state==='gray'&&k.cur>=1)T.push('Die Flamme von \u201e'+g.name+'\u201c ist grau. Trag heute \u2705 ein, um sie zu retten.')});
+  if(!T.length)T.push(S.goals.length?'Alles im gr\u00fcnen Bereich. Weiter so!':'Lege dein erstes Ziel an, dann bekommst du hier Tipps.');
+  return '<div class="box"><b>\ud83d\udca1 Smarte Tipps</b><p style="margin:6px 0 0;font-size:.9rem">'+coach().e+' <i>'+say('tip')+'</i></p>'+T.slice(0,3).map(t=>'<p class="s" style="margin:8px 0 0;font-size:.9rem">'+esc(t)+'</p>').join('')+'</div>';
+}
+function reviewBox(){
+  const prev=addDays(wk(today()),-7),c={g:0,o:0,r:0};let best=null;
+  S.goals.forEach(g=>{for(let i=0;i<7;i++){const v=g.days[addDays(prev,i)];if(v)c[v]++}const sc=weekScore(g,prev);if(sc!==null&&(!best||sc>best.sc))best={n:g.name,sc}});
+  const head='<div class="box"><b>\ud83d\udcc5 Wochenr\u00fcckblick</b> <span class="s">'+fmtD(prev).slice(0,5)+' \u2013 '+fmtD(addDays(prev,6)).slice(0,5)+'</span>';
+  if(!best)return head+'<p class="s" style="margin:6px 0 0">Letzte Woche gibt es noch keine Eintr\u00e4ge.</p></div>';
+  return head+'<p style="margin:8px 0 0">Quote <b>'+Math.round(allWeekScores(prev)*100)+' %</b> \u00b7 \u2705 '+c.g+' \u00b7 \ud83d\udfe0 '+c.o+' \u00b7 \u274c '+c.r+'</p><p class="s" style="margin:4px 0 0">Bestes Ziel: <b>'+esc(best.n)+'</b> ('+Math.round(best.sc*100)+' %) \u00b7 '+((S.wxp&&S.wxp[prev])||0)+' XP</p></div>';
+}
+function leagueBox(){
+  const mon=wk(today()),R=[{n:'Du',x:(S.wxp&&S.wxp[mon])||0}];
+  Object.keys(S.fr||{}).forEach(id=>{const f=S.fr[id];R.push({n:f.n,x:f.xk===mon?(f.x||0):0})});
+  players.forEach(p=>{if(p.id!==uid)R.push({n:p.nm||'Freund',x:p.xk===mon?(p.x||0):0})});
+  R.sort((a,b)=>b.x-a.x);
+  const left=7-((new Date().getDay()+6)%7);
+  let h='<div class="box"><b>\ud83c\udfc6 Wochen-Liga</b> <span class="s">endet in '+left+(left>1?' Tagen':' Tag')+'</span>';
+  if(R.length<2)h+='<p class="s">F\u00fcge Freunde hinzu, um in der Liga zu spielen. Es z\u00e4hlen die XP dieser Woche.</p>';
+  R.forEach((r,i)=>{h+='<div class="fr"><b>'+(['\ud83e\udd47','\ud83e\udd48','\ud83e\udd49'][i]||(i+1)+'.')+'</b><div class="nm">'+esc(r.n)+'</div><b>'+r.x+' XP</b></div>'});
+  return h+'</div>';
+}
+const tidOf=g=>g.tid||('t'+String(g.id).replace(/\D/g,'').slice(-10));
+function teamStats(){const o={};S.goals.forEach(g=>{if(g.tid){const s=gst(g),k=streaks(g);o[g.tid]={p:s.p===null?-1:s.p,s:k.cur,u:k.u}}});return o}
+const sanTg=t=>{const o={};if(t&&typeof t==='object')Object.keys(t).slice(0,20).forEach(k=>{const v=t[k];if(/^[a-z0-9]{4,16}$/.test(k)&&v)o[k]={p:+v.p,s:+v.s||0,u:v.u==='Wochen'?'Wochen':'Tage'}});return o};
+function teamLink(g){const o={t:tidOf(g),n:g.name,f:g.freq||7,c:catOf(g)[0],d:g.def||{}},code='ZT1:'+b64(enc.encode(JSON.stringify(o))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://wa.me/?text='+encodeURIComponent('Lass uns zusammen ein Ziel verfolgen: '+g.name+'. F\u00fcge diesen Code im Zielkalender im Tab Freunde ein:\n'+code)}
+function teamBtn(g){return '<div class="row" style="margin-top:14px"><a class="btn wa" id="ts" href="'+teamLink(g)+'" target="_blank" rel="noopener">\ud83d\udc65 Als Team-Ziel teilen</a></div>'}
+function teamBox(){
+  const gs=S.goals.filter(g=>g.tid);
+  if(!gs.length)return '<div class="box"><b>\ud83e\udd1d Team-Ziele</b><p class="s" style="margin:6px 0 0">\u00d6ffne ein Ziel und tippe auf \u201eAls Team-Ziel teilen\u201c. Freunde, die den Code einf\u00fcgen, sind dann im Team.</p></div>';
+  let h='<div class="box"><b>\ud83e\udd1d Team-Ziele</b>';
+  gs.forEach(g=>{const s=gst(g),k=streaks(g),R=[{n:'Du',p:s.p===null?-1:s.p,s:k.cur,u:k.u}];
+    Object.keys(S.fr||{}).forEach(id=>{const f=S.fr[id];if(f.tg&&f.tg[g.tid])R.push({n:f.n,p:f.tg[g.tid].p,s:f.tg[g.tid].s,u:f.tg[g.tid].u})});
+    R.sort((a,b)=>b.p-a.p);
+    h+='<div style="margin-top:10px"><b>'+esc(g.name)+'</b>'+R.map(r=>'<div class="fr"><div class="nm">'+esc(r.n)+'</div><span class="s">'+(r.s?'\ud83d\udd25 '+r.s+' '+r.u+' \u00b7 ':'')+'</span><b>'+pct(r.p)+'</b></div>').join('')+'</div>'});
+  return h+'</div>';
+}
+function addFriend(){
+  const m=document.getElementById('fc').value.match(/ZT1:([A-Za-z0-9_-]+)/);
+  if(!m)return addFriend0();
+  try{
+    let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const o=JSON.parse(dec.decode(unb64(b)));
+    if(!/^[a-z0-9]{4,16}$/.test(o.t))throw 0;
+    if(S.goals.some(g=>g.tid===o.t))return toast('Dieses Team-Ziel hast du schon');
+    const def={};['g','o','r'].forEach(k=>{def[k]=String((o.d||{})[k]||'').slice(0,60)});
+    S.goals.push({id:'g'+Date.now(),name:String(o.n||'Team-Ziel').slice(0,60),freq:Math.max(1,Math.min(7,+o.f||7)),cat:CATS.some(c=>c[0]===o.c)?o.c:'other',def,tid:o.t,days:{}});
+    save();toast('\ud83d\udc65 Team-Ziel hinzugef\u00fcgt');sfx('add');chkBadges();render();
+  }catch(e){toast('Code ung\u00fcltig')}
+}
+const DEALK=['base5','base6','base7','skin5','hat5'];
+function dealKey(){const n=Math.floor(new Date(today()+'T12:00:00')/864e5);for(let i=0;i<DEALK.length;i++){const k=DEALK[(n+i)%DEALK.length],m=k.match(/^([a-z]+)(\d)$/);if(!owned(m[1],+m[2]))return k}return null}
+const priceOf=k=>k===dealKey()?Math.round(PRICE[k]*.7):PRICE[k];
+function dealBox(){const k=dealKey();if(!k||ADMIN)return '';const nm={base5:'B\u00e4r',base6:'Einhorn',base7:'Drache',skin5:'Gold-Look',hat5:'Zauberhut'}[k];return '<div class="box"><b>\ud83d\udecd\ufe0f Angebot des Tages</b><p style="margin:6px 0">'+nm+' <s class="s">'+PRICE[k]+' \u2b50</s> <b>'+priceOf(k)+' \u2b50</b> (\u221230 %)</p><button id="deal">Jetzt kaufen</button></div>'}
+function buyDeal(){const k=dealKey();if(!k)return;const p=priceOf(k);if((S.stars||0)<p)return toast('Dir fehlen noch '+(p-(S.stars||0))+' \u2b50');S.stars-=p;(S.own||(S.own=[])).push(k);sfx('win');confetti(70);toast('Gekauft! \ud83c\udf89');save();render()}
+let noteDay='';
+function noteBox(g){const nd=noteDay||today();return '<div class="box"><b>\ud83d\udcdd Notiz</b><input type="date" id="nd" value="'+nd+'" min="'+(S.start||nd)+'" max="'+today()+'" style="margin:8px 0"><textarea id="nt" rows="3" maxlength="300" placeholder="Wie lief es? Was hast du gemacht?">'+esc((g.notes||{})[nd]||'')+'</textarea></div>'}
+const TPL=[['8 Stunden schlafen','sleep',7,'8 Stunden oder mehr','7 Stunden','weniger als 7 Stunden'],['10.000 Schritte gehen','health',7,'10.000 Schritte','7.000 Schritte','weniger'],['2 Liter Wasser trinken','food',7,'2 Liter','1,5 Liter','weniger'],['3\u00d7 pro Woche Sport','sport',3,'Sport gemacht','kurze Einheit','kein Sport'],['20 Seiten lesen','read',7,'20 Seiten','10 Seiten','weniger'],['30 Minuten lernen','learn',7,'30 Minuten','15 Minuten','weniger'],['10 Minuten meditieren','health',7,'10 Minuten','5 Minuten','gar nicht'],['Kein Zucker','food',7,'komplett ohne','nur wenig','viel Zucker'],['Fr\u00fch aufstehen','sleep',7,'vor 7 Uhr','vor 8 Uhr','sp\u00e4ter'],['Tagebuch schreiben','free',7,'geschrieben','kurze Notiz','nichts']];
+function myqBox(){const q=S.myq||[];return '<div class="box"><b>\u270d\ufe0f Eigene Spr\u00fcche</b><p class="s" style="margin:6px 0 8px">Deine S\u00e4tze kommen zus\u00e4tzlich in die t\u00e4glichen Spr\u00fcche. Mit \u201eNur eigene\u201c oben siehst du nur sie.</p><div class="row"><input id="mq" maxlength="120" placeholder="Dein eigener Spruch"><button id="mqa">Hinzuf\u00fcgen</button></div>'+q.map((t,i)=>'<div class="fr"><div class="nm s">'+esc(t)+'</div><button data-mqd="'+i+'" aria-label="Entfernen">\u2715</button></div>').join('')+'</div>'}
+function remBox(){const a=typeof Android!=='undefined',r=S.rem||{on:false,h:20,m:0};return '<div class="box"><b>\ud83d\udd14 Erinnerung</b>'+(a?'<p class="s" style="margin:6px 0 8px">Jeden Tag zur gew\u00e4hlten Zeit erinnern, deine Ziele einzutragen.</p><div class="row"><input type="time" id="rt" value="'+pad(r.h)+':'+pad(r.m)+'" style="width:auto"><button id="ron" class="'+(r.on?'on':'')+'">'+(r.on?'An':'Aus')+'</button></div>':'<p class="s" style="margin:6px 0 0">Erinnerungen gibt es nur in der Android-App.</p>')+'</div>'}
+function addFriend0(){
+  const m=document.getElementById('fc').value.match(/ZK1:([A-Za-z0-9_-]+)/);
+  if(!m)return toast('Kein Freundescode gefunden');
+  try{
+    let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const o=JSON.parse(dec.decode(unb64(b)));
+    if(!o.i||typeof o.i!=='string')throw 0;
+    if(o.i===S.myId)return toast('Das ist dein eigener Code');
+    if(String(o.n||'').toLowerCase()===(S.name||'').toLowerCase()||Object.keys(S.fr).some(id=>id!==o.i&&S.fr[id].n.toLowerCase()===String(o.n||'').toLowerCase()))return toast('Dieser Name ist schon vergeben');
+    const a={};OPTS.forEach(([l,k,arr])=>{a[k]=Math.max(0,Math.min(arr.length-1,Math.floor(+((o.a||{})[k])||0)))});
+    const isNew=!S.fr[o.i];
+    S.fr[o.i]={n:String(o.n||'Freund').slice(0,24),l:Math.max(1,Math.floor(+o.l||1)),p:+o.p,w:+o.w,x:Math.max(0,Math.floor(+o.x||0)),xk:/^\d{4}-\d\d-\d\d$/.test(o.xk)?o.xk:'',tg:sanTg(o.tg),a,t:Date.now()};
+    if(isNew){sfx('win');confetti(80);chkBadges();S.adFreeUntil=Math.max(Date.now(),S.adFreeUntil||0)+7*864e5;S.stars=(S.stars||0)+20;toast('🎉 Freund hinzugefügt! +20 ⭐ und 1 Woche werbefrei')}else toast('Freund aktualisiert ✅');
+    save();render();
+  }catch(e){toast('Code ungültig')}
+}
+let frTab='rank';
+function friendsView(){
+  const pv=p=>p==null||p<0||isNaN(p)?-1:p,t=total();
+  let h=topBar()+'<h2 class="sec">\ud83d\udc65 Freunde</h2><div class="chips">'+[['rank','Rangliste'],['liga','Liga'],['team','Team-Ziele'],['duel','Duelle'],['inv','Einladen']].map(([k,l])=>'<button data-ft="'+k+'" class="'+(frTab===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+  if(frTab==='liga')return h+leagueBox();
+  if(frTab==='team')return h+teamBox();
+  if(frTab==='duel')return h+duelBox();
+  if(frTab==='inv')return h+'<div class="box"><b>Freund einladen</b><p class="s" style="margin:6px 0 10px">Schick deinen Freundescode per WhatsApp. Dein Freund f\u00fcgt ihn hier ein, schickt dir seinen zur\u00fcck, und ihr seht euch gegenseitig. Daf\u00fcr braucht niemand ein Konto.</p><div class="row"><a class="btn wa" href="https://wa.me/?text='+encodeURIComponent(shareText())+'" target="_blank" rel="noopener">\ud83d\udcac \u00dcber WhatsApp teilen</a><button id="cp">Code kopieren</button></div><textarea id="mycode" rows="3" readonly>'+esc(shareText())+'</textarea></div><div class="box"><b>Freundescode einf\u00fcgen</b><textarea id="fc" rows="3" placeholder="Nachricht oder Code deines Freundes hier einf\u00fcgen"></textarea><div class="row" style="margin:8px 0 0"><button id="fa">Hinzuf\u00fcgen</button></div><p class="s" style="margin:6px 0 0">Neuer Freund: +20 \u2b50 und 1 Woche ohne Werbung. Die Werte deiner Freunde sind ein Schnappschuss. F\u00fcr ein Update schickt ihr euch einfach einen neuen Code.</p></div>';
+  const R=[{n:'Du',a:S.avatar,p:t.p===null?-1:t.p,l:lvInfo(S.xp||0).l,me:1}];
+  Object.keys(S.fr||{}).forEach(id=>{const f=S.fr[id];R.push({n:f.n,a:{...DEF,...f.a},p:f.p,l:f.l,rf:id})});
+  players.forEach(p=>{if(p.id!==uid)R.push({n:p.nm||(names[p.id]&&names[p.id].name)||'Freund',a:{...DEF,...p.avatar},p:p.pct,live:1})});
+  R.sort((a,b)=>pv(b.p)-pv(a.p));
+  h+='<div class="box"><b>\ud83c\udfc5 Rangliste</b>';
+  R.forEach((r,i)=>{h+='<div class="fr"><b>'+(i+1)+'.</b>'+av(r.a,34)+'<div class="nm"><div>'+esc(r.n)+(r.l?' <span class="s">Lv '+r.l+'</span>':'')+(r.live?' <span class="s">\u00b7 live</span>':'')+'</div><div class="bar" style="margin:4px 0 0"><i style="width:'+Math.max(pv(r.p),0)+'%"></i></div></div><b>'+pct(r.p)+'</b>'+(r.rf?'<button data-rf="'+esc(r.rf)+'" aria-label="Entfernen">\u2715</button>':'')+'</div>'});
+  if(R.length>1&&pv(R[0].p)>=0)h+='<p class="s">Vorne liegt aktuell: '+esc(R[0].me?'du':R[0].n)+' \ud83c\udfc6</p>';
+  if(R.length<2)h+='<p class="s">Noch keine Freunde. Tippe oben auf \u201eEinladen\u201c.</p>';
+  return h+'</div>';
+}
+
+function nameBox(){return '<div class="box" style="margin:0 0 14px"><b>Dein Name</b><div style="font-size:1.2rem;margin:6px 0">'+esc(S.name||'')+' 🔒</div><div class="s">Dein Name ist fest und einmalig.</div><div class="row" style="margin:12px 0 0"><a class="btn wa" href="https://wa.me/?text='+encodeURIComponent(shareText())+'" target="_blank" rel="noopener">💬 Profil teilen</a></div></div>'}
+let fbText='',fbMsg='',fbBusy=false;
+function fbBox(){
+  return '<div class="box"><b>💡 Verbesserungsvorschläge</b><textarea id="fbt" rows="3" maxlength="1000" aria-label="Dein Feedback" placeholder="Was können wir besser machen?" style="display:block;width:100%;box-sizing:border-box;margin:10px 0;font:inherit;color:inherit;background:transparent;border:1px solid #8886;border-radius:10px;padding:8px">'+esc(fbText)+'</textarea><button id="fbs"'+(fbBusy?' disabled':'')+'>'+(fbBusy?'Sendet …':'Feedback senden')+'</button><div class="s" role="status" style="margin-top:6px">'+esc(fbMsg)+'</div></div>';
+}
+async function fbSend(){
+  const message=fbText.trim().slice(0,1000);
+  if(fbBusy)return;
+  if(!message)return toast('Bitte schreib zuerst etwas rein');
+  fbBusy=true;fbMsg='';render();
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+  try{
+    const r=await fetch(VISION_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'feedback',message}),signal:ac.signal});
+    const body=(await r.text()).trim();
+    if(!r.ok)throw Error('HTTP '+r.status+': '+(body.slice(0,300)||'(leere Antwort)'));
+    let j;try{j=JSON.parse(body)}catch(e){}
+    if(!j||j.ok!==true)throw Error('Server hat den Empfang nicht bestätigt');
+    fbText='';fbMsg='Danke! Dein Feedback wurde gesendet.';
+  }catch(e){fbMsg='Senden fehlgeschlagen: '+(e.name==='AbortError'?'Zeitüberschreitung':e instanceof TypeError?'keine Verbindung':e.message)}
+  clearTimeout(t);fbBusy=false;render();
+}
+function settingsView(){
+  let h=topBar()+'<h2 class="sec">⚙️ Einstellungen</h2><div class="box"><b>🎨 Design</b><div class="row" style="margin:10px 0 0">';
+  [['auto','Automatisch'],['light','Hell'],['dark','Dunkel']].forEach(([k,l])=>{h+='<button data-th="'+k+'" class="'+((S.theme||'auto')===k?'on':'')+'">'+l+'</button>'});
+  h+='</div></div><div class="box"><b>💬 Spruch des Tages</b><div class="row" style="margin:10px 0 6px">'+[['normal','Freundlich'],['hard','Hart'],['mix','Gemischt'],['own','Nur eigene']].map(([k,l])=>'<button data-qs="'+k+'" class="'+((S.qStyle||'normal')===k?'on':'')+'">'+l+'</button>').join('')+'</div><div class="s">Hart heißt fordernd und direkt, ohne dich runterzumachen.</div></div>'+coachBox()+myqBox()+remBox()+acctBox()+'<div class="box"><b>🔊 Sound</b><div class="row" style="margin:10px 0 0"><button data-snd="1" class="'+(S.sound!==false?'on':'')+'">An</button><button data-snd="0" class="'+(S.sound===false?'on':'')+'">Aus</button></div></div><div class="box"><div class="fr"><span>ℹ️</span><div class="nm">Über die App<div class="s">Mein Zielkalender · Version 2.5</div></div></div></div>';
+  return h+fbBox()+adBox();
+}
+function profile(){
+  let h='<h2 style="margin:6px 0 12px">Dein Profil</h2>'+lvBox()+nameBox()+badgeBox()+rewardBox()+'<div class="edit"><div class="box" style="text-align:center;margin:0"><button id="avtog" style="border:0;background:none;padding:0;cursor:pointer" aria-label="Avatar bearbeiten">'+av(S.avatar,150)+'</button><div class="s" style="margin-top:8px">'+(editAv?'Tippe zum Schließen':'Tippe auf den Avatar zum Bearbeiten')+'</div></div><div>';
+  if(editAv){h+='<div class="row"><button id="rnd">🎲 Zufällig</button></div><p class="s" style="margin:0 0 10px">⭐ '+(ADMIN?'∞':(S.stars||0))+' Sterne. Mit 🔒 markierte Sachen kannst du kaufen. '+shopMsg+'</p>';OPTS.forEach(([lab,key,arr])=>{h+='<div class="opt"><span>'+lab+'</span>';arr.forEach((v,i)=>{const on=S.avatar[key]===i,lk=!owned(key,i),pr=priceOf(key+i);h+=v[0]==='#'?'<button class="sw'+(on?' on':'')+'" data-a="'+key+':'+i+'" style="background:'+v+';'+(lk?'opacity:.45':'')+'" aria-label="'+lab+' '+(i+1)+'">'+(lk?'🔒':'')+'</button>':'<button class="'+(on?'on':'')+'" data-a="'+key+':'+i+'">'+(lk?'🔒 ':'')+v+(lk?(pr?' · '+pr+'⭐':' · Glücksrad'):'')+'</button>'});h+='</div>'});
+  }h+='</div></div><div class="box"><b>🤝 Duell-Vorschläge</b><p class="s">Wähle deine Interessen. Wenn du sichtbar bist, schlagen wir dir andere mit ähnlichen Zielen vor. Geteilt werden nur Interessen, Avatar und Prozentwerte, nie die Namen deiner Ziele.</p><div class="opt">';
+  INT.forEach((v,i)=>{h+='<button class="'+((S.int||[]).includes(i)?'on':'')+'" data-i="'+i+'">'+v+'</button>'});
+  return h+'</div><button id="opn" class="'+(S.open?'on':'')+'">'+(S.open?'Sichtbar für Vorschläge ✓':'Für Vorschläge sichtbar machen')+'</button></div>';
+}
+function detail(){
+  const g=S.goals.find(x=>x.id===cur);if(!g){view='goals';return goalsView()}
+  const st=streaks(g),ps=vy+'-'+pad(vm+1)+'-',sm=gst(g,ps),sa=gst(g),tk=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  let h='<div class="row"><button id="back">← Zurück</button><button id="edg">✏️ Bearbeiten</button><button id="del" style="margin-left:auto">'+(armed?'Wirklich löschen?':'Ziel löschen')+'</button></div><h2 style="margin:6px 0">'+esc(g.name)+'</h2><div class="s" style="margin-bottom:6px">'+(g.freq<7?g.freq+'× pro Woche · '+wprog(g):'Jeden Tag')+'</div>'+(editG?editBox(g):'')+toolBox(g);
+  h+='<div class="pct"><div><b>'+pct(sm.p)+'</b><span class="s">'+MON[vm]+' '+vy+'</span></div><div><b>'+pct(sa.p)+'</b><span class="s">Gesamt für dieses Ziel</span></div><div><b>'+flame(st)+' '+st.cur+'</b><span class="s">Serie in '+st.u+' (Rekord '+st.best+')'+(st.state==='gray'?' · Rette sie heute mit „Ziel erreicht“!':'')+'</span></div></div><div class="row">';
+  [['g','--g','✅'],['o','--o','🟠'],['r','--r','❌']].forEach(([k,c,e])=>{h+='<button data-b="'+k+'" class="pb'+(brush===k?' on':'')+'" style="border-left:6px solid var('+c+')"><b>'+e+' '+ST[k]+'</b>'+(g.def&&g.def[k]?'<div class="s">'+esc(g.def[k])+'</div>':'')+'</button>'});
+  h+='<button data-b="mini" class="pb'+(brush==='mini'?' on':'')+'" style="border-left:6px solid #fab005"><b>⚡ 2-Minuten-Version</b><div class="s">zählt als „fast erreicht“ und rettet die Serie ('+miniLeft(g)+' übrig diese Woche)</div></button></div><div class="row"><button id="defb">✏️ Bedeutung der Farben festlegen</button><select id="cs" style="'+SELSTYLE+';width:auto;margin:0">'+CATS.map(c=>'<option value="'+c[0]+'"'+(catOf(g)[0]===c[0]?' selected':'')+'>'+c[2]+'</option>').join('')+'</select></div>'+(editDef?defBox(g):'')+'<div class="mh"><button id="pm">←</button><strong style="font-size:1.2rem">'+MON[vm]+' '+vy+'</strong><button id="nm">→</button></div><div class="grid">';
+  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(w=>h+='<div class="wd">'+w+'</div>');
+  const first=(new Date(vy,vm,1).getDay()+6)%7,len=new Date(vy,vm+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<div class="blank"></div>';
+  for(let d=1;d<=len;d++){const k=ps+pad(d);h+='<button class="d'+(g.days[k]?' '+g.days[k]:'')+(k===tk?' today':'')+(g.notes&&g.notes[k]?' hasn':'')+(g.mini&&g.mini[k]?' mini':'')+(offDay(k)?' off':'')+'" data-d="'+k+'"'+(offDay(k)?' disabled':'')+'>'+d+'</button>'}
+  return h+'</div>'+betBox(g)+noteBox(g)+goalStats(g)+teamBtn(g)+'<p class="hint">Wähle eine Farbe und tippe auf die Tage. Nochmal tippen mit derselben Farbe leert den Tag wieder. Eintragen geht ab dem '+fmtD(S.start)+' bis heute, auch rückwirkend für verpasste Tage.</p>';
+}
+const wLeft=()=>ADMIN?0:Math.max(0,(S.wAt||0)+864e5-Date.now()),wCan=()=>wLeft()===0||!!S.extra,qLeft=()=>ADMIN?0:Math.max(0,(S.qAt||0)+864e5-Date.now());
+const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+const PRICE={base5:25,base6:50,base7:80,skin5:40,hat5:30};
+let shopMsg='';
+function owned(k,i){
+  if(ADMIN)return true;
+  if(k==='base')return i<5||(S.own||[]).includes('base'+i);
+  if(k==='skin')return i<5||(S.own||[]).includes('skin'+i);
+  if(k==='hat')return i<4||(i===4&&!!S.crown)||(S.own||[]).includes('hat'+i);
+  return true;
+}
+setInterval(()=>{
+  if(document.hidden)return;
+  const wc=document.getElementById('wcd');if(wc){wc.textContent=fmt(wLeft());if(wLeft()===0&&!typing())render()}
+  const wt=document.getElementById('wt');if(wt&&!wres&&!spinning)wt.textContent=wCan()?'Gratis-Dreh bereit! Hauptgewinn: 1 Monat werbefrei (1 % Chance).':'Nächster Dreh in '+fmt(wLeft());
+  const wsp=document.getElementById('wsp');if(wsp&&!spinning)wsp.disabled=!wCan();
+  const qt=document.getElementById('qt');if(qt){qt.textContent='Neuer Spruch in '+fmt(qLeft());if(qLeft()===0&&view==='home'&&!typing())render()}
+},1000);
+const PR=[['🏆','1 Monat werbefrei',1,'m'],['🕐','1 Tag werbefrei',10,'d1'],['⭐','5 Sterne',33,'s5'],['🔄','Nochmal drehen',12,'x'],['👑','Krone für deinen Avatar',8,'c'],['⭐','10 Sterne',15,'s10'],['🕑','3 Tage werbefrei',7,'d3'],['🍀','Viel Glück morgen',14,'n']];
+const WC=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#9775fa','#f783ac'];
+let rot=0,spinning=false,wres='';
+function wheelSvg(){
+  const P=(a,r)=>{const x=a*Math.PI/180;return[(100+r*Math.sin(x)).toFixed(1),(100-r*Math.cos(x)).toFixed(1)]};
+  let s='<svg viewBox="0 0 200 200" width="240" height="240">';
+  PR.forEach((p,i)=>{const a=P(i*45,96),b=P((i+1)*45,96),m=P(i*45+22.5,64);s+='<path d="M100 100L'+a[0]+' '+a[1]+'A96 96 0 0 1 '+b[0]+' '+b[1]+'Z" fill="'+WC[i]+'" stroke="#fff" stroke-width="2"/><text x="'+m[0]+'" y="'+m[1]+'" font-size="22" text-anchor="middle" dominant-baseline="central">'+p[0]+'</text>'});
+  return s+'<circle cx="100" cy="100" r="10" fill="#fff"/></svg>';
+}
+function wheelUI(){
+  const w=document.getElementById('wh'),can=wCan();
+  w.innerHTML='<div class="c"><div class="tag">Tägliches Glücksrad</div><div style="position:relative;width:240px;margin:18px auto 8px"><div style="position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-size:26px;z-index:2;color:#e53935">▼</div><div id="wheel" style="transition:transform 4s cubic-bezier(.15,.7,.15,1);transform:rotate('+rot+'deg)">'+wheelSvg()+'</div></div><p id="wt" style="min-height:2.8em;margin:8px 0">'+(wres||(can?'Gratis-Dreh bereit! Hauptgewinn: 1 Monat werbefrei (1 % Chance).':'Nächster Dreh in '+fmt(wLeft())))+'</p><button id="wsp" class="spin"'+(can&&!spinning?'':' disabled')+'>Drehen</button> <button id="wcl">Schließen</button></div>';
+  document.getElementById('wsp').onclick=spin;
+  document.getElementById('wcl').onclick=()=>{w.style.display='none';wres='';render()};
+}
+function openWheel(){wres='';document.getElementById('wh').style.display='flex';wheelUI()}
+function award(i){
+  const c=PR[i][3],ad=d=>{S.adFreeUntil=Math.max(Date.now(),S.adFreeUntil||0)+d*864e5};
+  let t='Gewonnen: '+PR[i][0]+' '+PR[i][1]+'!';
+  if(c==='m')ad(30);else if(c==='d1')ad(1);else if(c==='d3')ad(3);
+  else if(c==='s5')S.stars=(S.stars||0)+5;else if(c==='s10')S.stars=(S.stars||0)+10;
+  else if(c==='x'){S.extra=true;t+=' Du darfst gleich nochmal.'}
+  else if(c==='c'){if(S.crown){S.stars=(S.stars||0)+10;t='Die Krone hast du schon. Dafür gibt es 10 ⭐.'}else{S.crown=true;t+=' Du findest sie im Profil beim Hut.'}}
+  else if(c==='n')t='🍀 Diesmal nichts, aber morgen gibt es einen neuen Dreh!';
+  wres=t;sfx(c==='n'?'meh':'win');S.spins=(S.spins||0)+1;chEvent('wheel');if(c!=='n')confetti(80);chkBadges();
+}
+let ticks=[],adIv=null;
+function spin(){
+  if(spinning||!wCan())return;
+  spinning=true;
+  if(wLeft()===0)S.wAt=Date.now();else S.extra=false;
+  let r=Math.random()*100,i=0;for(;i<PR.length;i++){r-=PR[i][2];if(r<0)break}if(i>=PR.length)i=PR.length-1;
+  const center=i*45+22.5+(Math.random()*30-15);
+  rot=rot+1800+((360-center)-(rot%360)+360)%360;
+  document.getElementById('wheel').style.transform='rotate('+rot+'deg)';
+  {let t=0,iv=60;ticks.forEach(clearTimeout);ticks=[];while(t<3800){ticks.push(setTimeout(()=>sfx('tick'),t));t+=iv;iv*=1.09}}
+  document.getElementById('wsp').disabled=true;
+  setTimeout(()=>{award(i);spinning=false;save();wheelUI()},4100);
+}
+function showAd(done){
+  const ad=document.getElementById('ad'),b=document.getElementById('adx');
+  document.getElementById('adb').textContent=ADS[Math.floor(Math.random()*ADS.length)]+' (Platzhalter-Anzeige)';
+  ad.style.display='flex';b.disabled=true;let n=3;b.textContent='Schließen in '+n;
+  clearInterval(adIv);adIv=setInterval(()=>{n--;if(n>0)b.textContent='Schließen in '+n;else{clearInterval(adIv);b.textContent='Schließen';b.disabled=false}},1000);
+  b.onclick=()=>{ad.style.display='none';done()};
+}
+function openGoal(id){
+  const go=()=>{cur=id;noteDay='';view='detail';vy=now.getFullYear();vm=now.getMonth();armed=false;render()};
+  adTick(go);
+}
+function adTick(go){
+  if(adFree()){save();return go()}
+  S.adIn=(S.adIn||2)-1;
+  if(S.adIn<=0){S.adIn=2+Math.floor(Math.random()*2);save();showAd(go)}else{save();go()}
+}
+function setDay(g,k,v){
+  const had=g.days[k];if(had===v)return;
+  if(g.mini)delete g.mini[k];
+  if(!v){delete g.days[k];return}
+  g.days[k]=v;lvUp=false;gainXp(g,k);
+  if(v==='g'){sfx(lvUp?'level':'ok');confetti(50)}
+}
+let editG=false,tmrI=null;
+function editBox(g){
+  const a=g.amt||{};
+  return '<div class="box"><b>✏️ Ziel bearbeiten</b><label class="s">Name</label><input id="en" maxlength="60" value="'+esc(g.name)+'"><label class="s">Häufigkeit</label><select id="ef" style="'+SELSTYLE+'">'+[7,6,5,4,3,2,1].map(n=>'<option value="'+n+'"'+((g.freq||7)===n?' selected':'')+'>'+(n===7?'Jeden Tag':n+'× pro Woche')+'</option>').join('')+'</select><label class="s">Tagesmenge (0 = aus)</label><input id="ea" type="number" min="0" max="999" value="'+(a.t||0)+'"><label class="s">Einheit</label><input id="eu" maxlength="12" placeholder="z. B. Gläser" value="'+esc(a.u||'')+'"><label class="s">Timer in Minuten (0 = aus)</label><input id="et" type="number" min="0" max="600" value="'+(g.tim||0)+'"><div class="row" style="margin:10px 0 0"><button id="es">Speichern</button><button id="ex">Abbrechen</button></div></div>';
+}
+const tmrTxt=()=>{const s=Math.max(0,Math.ceil((S.timer.end-Date.now())/1000));return Math.floor(s/60)+':'+pad(s%60)};
+function toolBox(g){
+  let h='';const k=today();if(offDay(k))return h;
+  if(g.amt){const n=(g.cnt&&g.cnt[k])||0;h+='<div class="box"><b>Heute: '+n+' / '+g.amt.t+' '+esc(g.amt.u)+'</b><div class="row" style="margin:10px 0 0"><button data-cnt="-1">−1</button><button data-cnt="1">+1</button></div></div>'}
+  if(g.tim){const run=S.timer&&S.timer.id===g.id;h+='<div class="row">'+(run?'<b id="tmr" style="font-size:1.8rem">'+tmrTxt()+'</b><button id="tx">Abbrechen</button>':'<button id="ts1">⏱️ '+g.tim+' Minuten starten</button>')+'</div>'}
+  return h;
+}
+function tick(){
+  if(!S.timer){clearInterval(tmrI);tmrI=null;return}
+  if(Date.now()<S.timer.end){const e=document.getElementById('tmr');if(e&&cur===S.timer.id)e.textContent=tmrTxt();return}
+  const t=S.timer,g=S.goals.find(x=>x.id===t.id);delete S.timer;
+  if(g){setDay(g,t.k,'g');toast('⏱️ Geschafft: '+g.name)}
+  save();render();
+}
+function focusKey(){const e=document.activeElement;if(!e||!e.closest('#app,#nav'))return '';if(e.id)return '#'+CSS.escape(e.id);const a=[...e.attributes].find(x=>x.name.startsWith('data-'));return a?'['+a.name+'="'+CSS.escape(a.value)+'"]':''}
+function restoreFocus(k){if(k){const e=$(k);if(e)e.focus({preventScroll:true})}}
+let guard=false,skipPop=false;
+function syncBack(){
+  try{
+    if(view!=='home'&&!guard){history.pushState({zk:1},'');guard=true}
+    else if(view==='home'&&guard){guard=false;skipPop=true;history.back()}
+  }catch(e){}
+}
+window.addEventListener('popstate',()=>{
+  if(skipPop){skipPop=false;return}
+  guard=false;if(view==='home')return;
+  view=view==='detail'?'goals':'home';editAv=false;adding=false;quickOpen=false;render();window.scrollTo(0,0);
+});
+function render(){
+  const key=focusKey();ensureStart();const a=document.getElementById('app');
+  a.innerHTML=({home:startView,goals:goalsView,friends:friendsView,profile:profile,settings:settingsView,detail:detail,world:worldView,wrapped:wrapView,panel:panelView}[view]||startView)();
+  const nav=document.getElementById('nav'),cv=view==='detail'?'goals':(view==='world'||view==='wrapped'||view==='panel')?'home':view;
+  nav.innerHTML=[['home','🏠','Start'],['goals','🎯','Ziele'],['friends','👥','Freunde'],['profile','','Profil'],['settings','⚙️','Einstellungen']].map(n=>'<button data-nav="'+n[0]+'" class="'+(cv===n[0]?'on':'')+'"><span style="font-size:1.25rem;line-height:1.3">'+(n[0]==='profile'?av(S.avatar,22):n[1])+'</span>'+n[2]+'</button>').join('');
+  const wf=document.getElementById('wfab');wf.style.display=view==='home'?'block':'none';
+  if(view==='home'){const can=wCan();wf.innerHTML='<button id="wo" class="wfab" aria-label="Glücksrad">'+wheelIcon(can)+(can?'<i class="wdot"></i>':'<span id="wcd">'+fmt(wLeft())+'</span>')+'</button>';wf.firstChild.onclick=openWheel}
+  restoreFocus(key);
+  if(S.timer&&!tmrI)tmrI=setInterval(tick,500);
+  if(view!=='detail')editG=false;
+  syncBack();
+}
+const $=s=>document.querySelector(s),G=()=>S.goals.find(x=>x.id===cur);
+const H={};
+function on(type,sel,fn){
+  if(!H[type]){H[type]=[];const run=e=>{for(let el=e.target;el&&el!==e.currentTarget;el=el.parentElement){const h=H[type].find(x=>el.matches(x[0]));if(h){if(!el.disabled)h[1](e,el);return}}};
+    ['app','nav'].forEach(id=>document.getElementById(id).addEventListener(type,run))}
+  H[type].push([sel,fn]);
+}
+let armT=null,saveT=null,undoT=null,rev=0;
+const typing=()=>{const e=document.activeElement;return !!e&&/INPUT|TEXTAREA|SELECT/.test(e.tagName)};
+function saveSoon(){rev++;clearTimeout(saveT);saveT=setTimeout(save,400)}
+function flush(){if(saveT)save()}
+async function copyText(el,ok){
+  try{if(!navigator.clipboard?.writeText)throw 0;await navigator.clipboard?.writeText(el.value);toast(ok)}
+  catch(e){el.focus();el.select();toast('Text markiert, bitte kopieren')}
+}
+function showUndo(text,fn){
+  const u=document.getElementById('undo'),r=rev;clearTimeout(undoT);
+  u.innerHTML='<span></span><button>Rückgängig</button>';u.firstChild.textContent=text;u.style.display='flex';
+  u.lastChild.onclick=()=>{u.style.display='none';if(r!==rev)return toast('Nicht mehr möglich');fn()};
+  undoT=setTimeout(()=>{u.style.display='none'},6000);
+}
+const offerUndo=(t,snap)=>showUndo(t,()=>{replaceState(JSON.parse(snap));save();render()});
+function changeDays(label,fn){
+  const sig=()=>JSON.stringify(S.goals.map(g=>[g.days,g.mini,g.cnt])),snap=JSON.stringify(S),d=sig();
+  fn();save();render();if(sig()!==d)offerUndo(label,snap);
+}
+function bindOnce(){
+  on('click','[data-open]',(e,b)=>(()=>openGoal(b.dataset.open))(e));
+  on('click','#prof',(e,b)=>(()=>{view='profile';editAv=false;render()})(e));
+  on('click','#inv',(e,b)=>(()=>{inv=!inv;render()})(e));
+  on('click','#buy',(e,b)=>(()=>{buy=!buy;render()})(e));
+  on('click','#sim',(e,b)=>(()=>{if(!FEATURES.demoPurchase)return;S.adFree=true;buy=false;save();render()})(e));
+  on('click','[data-i]',(e,b)=>(()=>{const i=+b.dataset.i,a=S.int||(S.int=[]),x=a.indexOf(i);if(x>=0)a.splice(x,1);else a.push(i);save();render()})(e));
+  on('click','#opn',(e,b)=>(()=>{S.open=!S.open;save();render()})(e));
+  on('click','#avtog',(e,b)=>(()=>{editAv=!editAv;shopMsg='';render()})(e));
+  on('click','#more',(e,b)=>(()=>{S.more=!S.more;save();render()})(e));
+  on('click','#qo',(e,b)=>(()=>{sfx('pop');chEvent('quote');S.qAt=Date.now();S.qIdx=S.qIdx==null?Math.floor(Math.random()*Q().length):(S.qIdx+1)%Q().length;save();render()})(e));
+  on('click','#wo',(e,b)=>(openWheel)(e));
+  on('click','#cp',(e,b)=>(()=>{const t=document.getElementById('mycode');copyText(t,'Kopiert ✅')})(e));
+  on('click','#fa',(e,b)=>(addFriend)(e));
+  on('click','[data-snd]',(e,b)=>(()=>{S.sound=b.dataset.snd==='1';save();render();if(S.sound)sfx('ok')})(e));
+  on('click','#acc',(e,b)=>(async()=>{const pw=document.getElementById('apw').value,m=document.getElementById('am');if(pw.length<6){m.textContent='Mindestens 6 Zeichen.';return}m.textContent='Einen Moment \u2026';const r=await createAcct(S.name,pw);if(r==='ok'){toast('\u2601\ufe0f Konto gesichert');save();render()}else m.textContent=r==='taken'?'Dieser Name ist online schon vergeben.':r==='nodb'?'Online-Konten gibt es nur in der Web-Version.':'Das ging gerade nicht (vielleicht nur Lesezugriff).'})(e));
+  on('click','#bk',(e,b)=>(()=>{const t=document.getElementById('bkt');t.style.display='block';t.value=exportBackup();copyText(t,'Backup-Code kopiert ✅')})(e));
+  on('click','#bi',(e,b)=>(()=>{if(importBackup(document.getElementById('bit').value)){toast('Backup eingespielt \u2705');render()}else toast('Kein g\u00fcltiger Backup-Code')})(e));
+  on('click','#defb',(e,b)=>(()=>{editDef=!editDef;render()})(e));
+  on('change','#cs',(e,b)=>(e=>{const g=S.goals.find(x=>x.id===cur);if(g){g.cat=e.target.value;save();render()}})(e));
+  on('click','[data-cf]',(e,b)=>(()=>{catFilter=b.dataset.cf;render()})(e));
+  on('click','[data-tpl]',(e,b)=>(()=>{const t=TPL[+b.dataset.tpl],g=id=>document.getElementById(id);g('ni').value=t[0];g('nf').value=String(t[2]);g('nc').value=t[1];g('d1').value=t[3];g('d2').value=t[4];g('d3').value=t[5]})(e));
+  on('change','#nd',(e,b)=>(e=>{noteDay=e.target.value;render()})(e));
+  on('input','#nt',(e,b)=>(e=>{const g=S.goals.find(x=>x.id===cur);if(!g)return;const d=noteDay||today();g.notes=g.notes||{};const was=(g.notes[d]||'').trim().length>=3;g.notes[d]=e.target.value.slice(0,300);if(!was&&g.notes[d].trim().length>=3){S.notesN=(S.notesN||0)+1;chEvent('note');chkBadges()}saveSoon()})(e));
+  on('click','#ts',(e,b)=>(()=>{const g=S.goals.find(x=>x.id===cur);if(g&&!g.tid){g.tid=tidOf(g);save()}})(e));
+  on('click','#deal',(e,b)=>(buyDeal)(e));
+  on('click','#qa',(e,b)=>(quickAdd)(e));
+  on('click','#qopen',(e,b)=>(()=>{quickOpen=true;render();const i=document.getElementById('qn');if(i)i.focus()})(e));
+  on('click','#qx',(e,b)=>(()=>{quickOpen=false;if(view==='panel')view='home';render()})(e));
+  on('click','[data-pn]',(e,b)=>(()=>{const k=b.dataset.pn;if(k==='world')view='world';else{panelKey=k;view='panel'}render();window.scrollTo(0,0)})(e));
+  on('click','[data-nav2]',(e,b)=>(()=>{view=b.dataset.nav2;render();window.scrollTo(0,0)})(e));
+  on('click','#pbk',(e,b)=>(()=>{view='home';quickOpen=false;render()})(e));
+  on('click','[data-ft]',(e,b)=>(()=>{frTab=b.dataset.ft;render()})(e));
+  const doLog=()=>{const snap=JSON.stringify(S);const r=parseLog(document.getElementById('ql').value);if(r.n){sfx('ok');save();if(view==='panel')view='home';render();offerUndo('Einträge gesetzt',snap);toast(r.n+(r.n>1?' Einträge':' Eintrag')+' gesetzt'+(r.miss.length?' · nicht erkannt: '+r.miss.join(', ').slice(0,50):''))}else toast('Kein Ziel erkannt. Nenne den Namen deines Ziels.')};
+  on('click','#qlb',(e,b)=>(doLog)(e));
+  on('keydown','#ql',(e,b)=>(e=>{if(e.key==='Enter')doLog()})(e));
+  on('click','[data-go]',(e,b)=>(()=>{view=b.dataset.go;wrapI=0;render();window.scrollTo(0,0)})(e));
+  on('click','#wbk',(e,b)=>(()=>{view='home';render()})(e));
+  on('click','#wx',(e,b)=>(()=>{view='home';render()})(e));
+  on('click','#wp',(e,b)=>(()=>{wrapI=Math.max(0,wrapI-1);render()})(e));
+  on('click','#wn',(e,b)=>(()=>{wrapI++;render()})(e));
+  on('click','[data-pk]',(e,b)=>(()=>{S.pet=S.pet||{};S.pet.k=b.dataset.pk;sfx('win');confetti(70);save();render()})(e));
+  on('input','#pn',(e,b)=>(e=>{S.pet=S.pet||{};S.pet.n=e.target.value.slice(0,14);saveSoon()})(e));
+  on('click','#pet',(e,b)=>(()=>{sfx('pop');const m=petMood();toast((S.pet.n||'Dein Tier')+(m==='sad'?' ist traurig. Trag etwas ein, dann geht es ihm besser.':m==='happy'?' ist glücklich! ❤️':' freut sich über dich. ❤️'))})(e));
+  on('click','[data-bet]',(e,b)=>(()=>{const g=S.goals.find(x=>x.id===cur),a=+b.dataset.bet;if(!g)return;if(!ADMIN&&(S.stars||0)<a)return toast('Dir fehlen noch '+(a-(S.stars||0))+' ⭐');if(!ADMIN)S.stars-=a;g.bet={wk:wk(today()),amt:a,done:false,paid:false};sfx('add');save();render()})(e));
+  on('click','#rto',(e,b)=>(()=>{rtOpen=true;render()})(e));
+  on('click','#rtx',(e,b)=>(()=>{rtOpen=false;render()})(e));
+  on('click','#rts',(e,b)=>(()=>{const n=document.getElementById('rtn').value.trim(),ids=[...document.querySelectorAll('[data-rg]')].filter(c=>c.checked).map(c=>c.dataset.rg);if(!n||ids.length<2)return toast('Name und mindestens 2 Ziele wählen');(S.rt=S.rt||[]).push({id:'r'+Date.now(),n,ids});rtOpen=false;sfx('add');save();render()})(e));
+  on('click','[data-rtd]',(e,b)=>(()=>{S.rt.splice(+b.dataset.rtd,1);save();render()})(e));
+  on('click','#rwa',(e,b)=>(()=>{const t=document.getElementById('rwt').value.trim().slice(0,50),n=Math.max(1,Math.min(365,+document.getElementById('rwn').value||1));if(t.length<2)return;(S.rw=S.rw||[]).push({t,type:document.getElementById('rwy').value,n,got:false,used:false});chkRewards();save();render()})(e));
+  on('click','[data-rwu]',(e,b)=>(()=>{S.rw[+b.dataset.rwu].used=true;save();render()})(e));
+  on('click','[data-rwd]',(e,b)=>(()=>{S.rw.splice(+b.dataset.rwd,1);save();render()})(e));
+  on('click','[data-co]',(e,b)=>(()=>{const k=b.dataset.co;S.coach=k;S.qStyle={soft:'normal',drill:'hard',fun:'fun',wise:'wise'}[k];S.qIdx=0;sfx('pop');save();render();toast(COACH[k].e+' '+COACH[k].n+' ist jetzt dein Coach.')})(e));
+  on('keydown','#qn',(e,b)=>(e=>{if(e.key==='Enter')quickAdd()})(e));
+  on('click','[data-qt]',(e,b)=>(()=>{const t=TPL[+b.dataset.qt];newGoal(t[0],t[2],t[1],{g:t[3],o:t[4],r:t[5]})})(e));
+  on('click','#mqa',(e,b)=>(()=>{const t=document.getElementById('mq').value.trim().slice(0,120);if(t.length<3)return;(S.myq=S.myq||[]).push(t);if(S.myq.length>100)S.myq.shift();save();render()})(e));
+  on('click','[data-mqd]',(e,b)=>(()=>{S.myq.splice(+b.dataset.mqd,1);save();render()})(e));
+  on('click','#ron',(e,b)=>(()=>{const r=S.rem=S.rem||{on:false,h:20,m:0};r.on=!r.on;try{Android.setReminder(r.on?1:0,r.h,r.m)}catch(e){}save();render()})(e));
+  on('change','#rt',(e,b)=>(e=>{const r=S.rem=S.rem||{on:false,h:20,m:0},[h,m]=e.target.value.split(':').map(Number);r.h=h||0;r.m=m||0;if(r.on)try{Android.setReminder(1,r.h,r.m)}catch(x){}save()})(e));
+  on('input','[data-def]',(e,b)=>(()=>{const g=S.goals.find(x=>x.id===cur);if(!g)return;(g.def||(g.def={}))[b.dataset.def]=b.value.slice(0,60);saveSoon()})(e));
+  on('click','[data-qs]',(e,b)=>(()=>{S.qStyle=b.dataset.qs;S.qIdx=0;save();render()})(e));
+  on('click','[data-rf]',(e,b)=>(()=>{delete S.fr[b.dataset.rf];save();render()})(e));
+  on('click','[data-th]',(e,b)=>(()=>{S.theme=b.dataset.th==='auto'?'':b.dataset.th;applyTheme();save();render()})(e));
+  on('input','#pname',(e,b)=>(e=>{S.name=e.target.value.slice(0,20);saveSoon()})(e));
+  on('click','[data-duel]',(e,b)=>(()=>{const id=b.dataset.duel,d=S.duels||(S.duels=[]),x=d.indexOf(id);if(x>=0)d.splice(x,1);else d.push(id);save();render()})(e));
+  on('click','#plus',(e,b)=>(()=>{adding=true;render();const i=document.getElementById('ni');if(i)i.focus()})(e));
+  on('click','#no',(e,b)=>(()=>{adding=false;render()})(e));
+  const add=()=>{let n=document.getElementById('ni').value.trim();if(!n)return;let f=+document.getElementById('nf').value;const p=parseFreq(n);if(p){f=p.f;n=p.name}S.goals.push({id:'g'+Date.now(),name:n,freq:f,cat:(document.getElementById('nc').value==='auto'?guessCat(n):document.getElementById('nc').value),def:{g:val('d1'),o:val('d2'),r:val('d3')},days:{}});sfx('add');chkBadges();adding=false;save();render()};
+  on('click','#ok',()=>add());on('keydown','#ni',e=>{if(e.key==='Enter')add()});
+  on('click','#back',(e,b)=>(()=>{view='goals';render()})(e));
+  on('click','#pm',(e,b)=>(()=>{vm--;if(vm<0){vm=11;vy--}render()})(e));
+  on('click','#nm',(e,b)=>(()=>{vm++;if(vm>11){vm=0;vy++}render()})(e));
+  on('click','[data-b]',(e,b)=>(()=>{brush=b.dataset.b;render()})(e));
+  on('click','[data-d]',(e,b)=>(()=>{const g=S.goals.find(x=>x.id===cur),k=b.dataset.d;if(offDay(k))return toast('Dieser Tag ist nicht freigegeben');changeDays('Tag geändert',()=>markDay(g,k))})(e));
+  on('click','[data-a]',(e,b)=>{const[k,x]=b.dataset.a.split(':'),i=+x;
+    if(!owned(k,i)){const p=priceOf(k+i);if(!p){shopMsg='Die Krone gewinnst du am Glücksrad.';return render()}
+      if((S.stars||0)<p){shopMsg='Dir fehlen noch '+(p-(S.stars||0))+' ⭐.';return render()}
+      S.stars-=p;(S.own||(S.own=[])).push(k+i);shopMsg='Gekauft! 🎉'}
+    S.avatar[k]=i;save();render()});
+  on('click','#rnd',(e,b)=>(()=>{OPTS.forEach(([l,k,arr])=>{let n;do{n=Math.floor(Math.random()*arr.length)}while(!owned(k,n));S.avatar[k]=n});save();render()})(e));
+  on('click','#edg',(e,b)=>{const g=G();(()=>{editG=!editG;render()})(e)});
+  on('click','#ex',(e,b)=>{const g=G();(()=>{editG=false;render()})(e)});
+  on('click','#es',()=>{const g=G();if(!g)return;
+    const n=$('#en').value.trim().slice(0,60),f=+$('#ef').value,a=Math.min(999,Math.max(0,Math.floor(+$('#ea').value||0))),t=Math.min(600,Math.max(0,Math.floor(+$('#et').value||0)));
+    if(!n)return toast('Bitte einen Namen eingeben');
+    if(f!==(g.freq||7)&&g.bet&&!g.bet.done&&g.bet.wk===wk(today()))return toast('Während einer Wette bleibt die Häufigkeit gleich');
+    g.cat=catOf(g)[0];g.name=n;g.freq=f;
+    if(a)g.amt={t:a,u:$('#eu').value.trim().slice(0,12)};else delete g.amt;
+    if(t)g.tim=t;else delete g.tim;
+    editG=false;save();render();
+  });
+  on('click','[data-cnt]',(e,b)=>{const g=G();if(!g)return;
+    const k=today(),c=g.cnt||(g.cnt={}),n=Math.max(0,(c[k]||0)+ +b.dataset.cnt);
+    changeDays('Menge geändert',()=>{c[k]=n;setDay(g,k,n>=g.amt.t?'g':n>=g.amt.t/2?'o':undefined)});
+  });
+  on('click','#ts1',(e,b)=>{const g=G();(()=>{S.timer={id:g.id,k:today(),end:Date.now()+g.tim*6e4};save();render()})(e)});
+  on('click','#tx',(e,b)=>{const g=G();(()=>{delete S.timer;save();render()})(e)});
+  on('click','[data-nav]',(e,b)=>{const v=b.dataset.nav,go=()=>{view=v;editAv=false;adding=false;render();window.scrollTo(0,0)};v===view?go():adTick(go)});
+  on('click','[data-today]',(e,b)=>{const g=S.goals.find(x=>x.id===b.dataset.today);if(g)changeDays('Heute geändert',()=>setDay(g,today(),g.days[today()]==='g'?undefined:'g'))});
+  on('click','#bjd',downloadJson);
+  on('change','#bjf',async(e,b)=>{const f=b.files[0];if(!f)return;const snap=JSON.stringify(S);let ok=false;try{ok=importData(JSON.parse(await f.text()))}catch(x){}if(ok){render();offerUndo('Backup eingespielt',snap)}else toast('Keine gültige Backup-Datei')});
+  on('click','#del',()=>{
+    if(!armed){armed=true;render();clearTimeout(armT);armT=setTimeout(()=>{armed=false;if(view==='detail'&&!typing())render()},3000);return}
+    const i=S.goals.findIndex(x=>x.id===cur);armed=false;if(i<0)return;const[g]=S.goals.splice(i,1);view='goals';save();render();
+    showUndo('„'+g.name+'“ gelöscht',()=>{S.goals.splice(i,0,g);save();render()});
+  });
+}
+
+bindOnce();
+// Dialoge: Rolle, Fokus, Escape, Hintergrund sperren
+const DLG={ad:'Werbung',wh:'Glücksrad',pin:'PIN',ob:'Willkommen'},opener={};
+Object.entries(DLG).forEach(([id,label])=>{
+  const d=document.getElementById(id);d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',label);d.tabIndex=-1;
+  let was=false;
+  new MutationObserver(()=>{
+    const open=d.style.display==='flex',any=Object.keys(DLG).some(k=>document.getElementById(k).style.display==='flex');
+    ['app','nav','wfab'].forEach(k=>document.getElementById(k).inert=any);
+    if(open&&!d.contains(document.activeElement))(d.querySelector('input,textarea,button:not(:disabled)')||d).focus();
+    if(open&&!was)opener[id]=document.activeElement&&!d.contains(document.activeElement)?document.activeElement:opener[id];
+    if(!open&&was&&!any)opener[id]?.focus?.();
+    was=open;
+  }).observe(d,{attributes:true,childList:true,subtree:true,attributeFilter:['style','disabled']});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const shown=id=>document.getElementById(id).style.display==='flex';
+  if(shown('ad')){const b=document.getElementById('adx');if(!b.disabled)b.click()}
+  else if(shown('wh')){if(!spinning)document.getElementById('wcl').click()}
+  else if(shown('pin'))document.getElementById('pin').style.display='none';
+  else if(shown('ob')&&S.name)document.getElementById('ob').style.display='none';
+});
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(S.timer)tick()});
+kcBind();modalInit();
+render();
+(async()=>{
+  try{
+    if(typeof claude==='undefined')return;
+    UP=await claude.use('user');db=await claude.use('db');
+    uid=UP?await UP.id():null;
+    if(!db||!uid){db=null;return}
+    sync();
+    db.collection('players').onSnapshot(async snap=>{
+      players=snap.docs.map(d=>({id:d.id,...d.data()}));
+      let got=0;players.forEach(p=>{if(p.id!==uid&&!S.seen.includes(p.id)){S.seen.push(p.id);got++}});
+      if(got){S.adFreeUntil=Math.max(Date.now(),S.adFreeUntil||0)+got*7*864e5;S.stars=(S.stars||0)+got*20;toast('🎉 Neuer Freund! +20 ⭐ und 1 Woche werbefrei');save()}
+      try{names=await UP.profiles(players.map(p=>p.id))||{}}catch(e){}
+      {const ae=document.activeElement;if((view==='friends'||view==='home')&&!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)))render()}
+    },()=>{});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
